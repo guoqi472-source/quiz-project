@@ -68,15 +68,11 @@ const questionSchema = new mongoose.Schema(
 questionSchema.statics.createQuestion = async function (data) {
   const { categoryID, questionText, answerOptions, correctAnswer } = data;
 
-  if ( !categoryID || !questionText || !answerOptions || !correctAnswer ) {
-    throw new Error("Failed to create: missing required question fields.");
-  }
-
   return this.create( {
     category: categoryID, 
-    questionText: questionText.trim(), 
+    questionText: questionText, 
     answerOptions: answerOptions, 
-    correctAnswer: correctAnswer.trim() 
+    correctAnswer: correctAnswer 
   });
 }
 
@@ -119,7 +115,23 @@ questionSchema.statics.getQuestionsByCategory = async function (categoryId) {
  * @throws  {Error}                         If the question is not found
  */
 questionSchema.statics.updateQuestion = async function (id, data) {
-  const updatedQuestion = await this.findByIdAndUpdate( id, data, { returnDocument: "after", runValidators: true } );
+
+  const { categoryID, questionText, answerOptions, correctAnswer } = data;
+
+  const questionData = {};
+
+  if (categoryID) { questionData.category = categoryID; }
+  if (questionText) { questionData.questionText = questionText; }
+  if (answerOptions) { questionData.answerOptions = answerOptions; }
+  if (correctAnswer) { questionData.correctAnswer = correctAnswer; }
+
+  const updatedQuestion = await this.findByIdAndUpdate( 
+    id, 
+    questionData,
+    { returnDocument: "after", 
+      runValidators: true 
+    } 
+  );
 
   if (!updatedQuestion) {
     throw new Error("Failed to update: question to update not found.");
