@@ -52,7 +52,7 @@ categorySchema.statics.getAllCategories = async function () { return this.find()
  * @param   {string} id                 The category id
  * @param   {Object} data               The new category data
  * @param   {string} data.categoryName  The new category name
- * @returns {Promise<Category>}         The category document updated
+ * @returns {Promise<Object>}         The category document updated
  * @throws  {Error}                     If category name is empty or missing or the category is not found
  */
 categorySchema.statics.updateCategoryName = async function (id, data) {
@@ -80,7 +80,7 @@ categorySchema.statics.updateCategoryName = async function (id, data) {
  * Purpose: Delets an existing category from the database.
  * 
  * @param   {string} id         The category id
- * @returns {Promise<Category>} The category document that has been deleted
+ * @returns {Promise<Object>} The category document that has been deleted
  * @throws  {Error}             If the category is  not found
  */
 categorySchema.statics.deleteCategory = async function (id) {
