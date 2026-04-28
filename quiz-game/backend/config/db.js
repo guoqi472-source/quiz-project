@@ -1,10 +1,10 @@
 // backend/config/db.js
-
+/*
 import mongoose from "mongoose";
 
-const url = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/COMP5347"
+const url = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/comp5347"
 
-export const connectDatabase = async () => {
+export const connectDB = async () => {
 	try {
 		const conn = await mongoose.connect(url);
 		console.log("Success: Connection to Database Established.");
@@ -13,4 +13,18 @@ export const connectDatabase = async () => {
 		process.exit(1);
 	}
 };
+*/
 
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB connected');
+  } catch (err) {
+    console.error('MongoDB connection error:', err.message);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
