@@ -11,7 +11,7 @@ export const createCategory = async (req, res) => {
   try {
     const { categoryName } = req.body;
     const category = await Category.createCategory({ categoryName });
-
+    
     return res.status(201).json({ success: true, data: category });
 
   } catch(error) {
