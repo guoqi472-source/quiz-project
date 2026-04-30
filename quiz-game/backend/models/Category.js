@@ -1,6 +1,6 @@
 // backend/models/Category.js
 
-import mongoose from "mongoose";
+const mongoose = require('mongoose');
 
 /**
  * Category Schema
@@ -91,4 +91,4 @@ categorySchema.statics.deleteCategory = async function (id) {
   return deletedCategory;
 };
 
-export default mongoose.model("Category", categorySchema);
+module.exports = mongoose.model('Category', categorySchema);

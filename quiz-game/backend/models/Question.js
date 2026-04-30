@@ -1,6 +1,6 @@
 // backend/models/Question.js
 
-import mongoose from "mongoose";
+const mongoose = require('mongoose');
 
 /**
  * Question Schema
@@ -156,4 +156,4 @@ questionSchema.statics.deleteQuestion = async function (id) {
   return deletedQuestion;
 };
 
-export default mongoose.model("Question", questionSchema);
+module.exports = mongoose.model('Question', questionSchema);
