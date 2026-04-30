@@ -2,6 +2,8 @@
 
 const express = require('express');
 const router = express.Router();
+const { requireAuth } = require('../middleware/auth.middleware');
+const { requireAdmin } = require('../middleware/admin.middleware');
 
 const {
   createQuestion,
@@ -11,10 +13,10 @@ const {
   deleteQuestion
 } = require('../controllers/question.controller');
 
-router.post("/", createQuestion);
-router.get("/", getAllQuestions);
-router.get("/category/:id", getQuestionsByCategory);
-router.put("/:id", updateQuestion);
-router.delete("/:id", deleteQuestion);
+router.post('/', requireAuth, requireAdmin, createQuestion);
+router.get('/', requireAuth, requireAdmin, getAllQuestions);
+router.get('/category/:id', getQuestionsByCategory);
+router.put('/:id', requireAuth, requireAdmin, updateQuestion);
+router.delete('/:id', requireAuth, requireAdmin, deleteQuestion);
 
 module.exports = router;

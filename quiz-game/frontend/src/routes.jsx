@@ -1,20 +1,61 @@
 // src/app/routes.js
-import { createBrowserRouter } from "react-router-dom";
-import Home from "./pages/Home/Home";
-import Admin from "./pages/Admin/Admin";
-import NotFound from "./pages/NotFound/NotFound";
+import { createBrowserRouter } from 'react-router-dom'
+import AppShell from './components/AppShell'
+import Login from './components/Login'
+import ProtectedRoute from './components/ProtectedRoute'
+import PublicOnlyRoute from './components/PublicOnlyRoute'
+import Quiz from './components/Quiz'
+import Register from './components/Register'
+import Admin from './pages/Admin/Admin'
+import Home from './pages/Home/Home'
+import NotFound from './pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
-  
-  { path: "/",
-    element: <Home />
+  {
+    path: '/',
+    element: <Home />,
   },
   {
-    path: "/admin",
-    element: <Admin />
+    element: <PublicOnlyRoute />,
+    children: [
+      {
+        path: '/login',
+        element: <Login />,
+      },
+      {
+        path: '/register',
+        element: <Register />,
+      },
+    ],
   },
   {
-    path: "*",
-    element: <NotFound />
-  }
-]);
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: '/play',
+        element: <Quiz />,
+      },
+    ],
+  },
+  {
+    element: <ProtectedRoute requireRole="admin" />,
+    children: [
+      {
+        path: '/admin',
+        element: <Admin />,
+      },
+    ],
+  },
+  {
+    path: '*',
+    element: (
+      <AppShell
+        eyebrow="Lost route"
+        title="That page does not exist"
+        description="The address you entered does not map to a route in the current app."
+      >
+        <NotFound />
+      </AppShell>
+    ),
+  },
+])

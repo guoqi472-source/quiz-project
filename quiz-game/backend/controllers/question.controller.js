@@ -45,7 +45,13 @@ const getAllQuestions = async (req, res) => {
 const getQuestionsByCategory = async (req, res) => {
   try {
     const { id } = req.params;
-    const questions = await Question.getQuestionsByCategory(id);
+    const questions = await Question.find({
+      category: id,
+      isActive: true,
+    })
+      .select('-correctAnswer')
+      .populate('category');
+
     return res.status(200).json({ success: true, data: questions });
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });
