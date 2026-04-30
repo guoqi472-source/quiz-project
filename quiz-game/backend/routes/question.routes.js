@@ -1,24 +1,20 @@
 // backend/routes/question.routes.js
 
-import { Router } from "express";
+const express = require('express');
+const router = express.Router();
 
-import {
+const {
   createQuestion,
   getAllQuestions,
   getQuestionsByCategory,
   updateQuestion,
   deleteQuestion
-
-} from "../controllers/question.controller"
-
-const router = Router();
-
+} = require('../controllers/question.controller');
 
 router.post("/", createQuestion);
-
 router.get("/", getAllQuestions);
 router.get("/category/:id", getQuestionsByCategory);
 router.put("/:id", updateQuestion);
 router.delete("/:id", deleteQuestion);
 
-export default router;
+module.exports = router;

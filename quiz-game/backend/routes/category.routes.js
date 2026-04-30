@@ -1,19 +1,19 @@
 // backend/routes/category.routes.js
 
-import { Router } from "express";
+const express = require('express');
+const router = express.Router();
 
-import { 
+const { 
   createCategory, 
   getAllCategories,
   updateCategory,
   deleteCategory
-} from "../controllers/category.controller";
+} = require("../controllers/category.controller.js");
 
-const router = Router();
 
 router.post('/', createCategory)
 router.get('/', getAllCategories)
 router.put('/:id', updateCategory)
 router.delete('/:id', deleteCategory)
 
-export default router;
+module.exports = router;
