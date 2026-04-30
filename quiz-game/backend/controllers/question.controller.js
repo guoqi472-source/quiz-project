@@ -1,13 +1,13 @@
 // backend/controllers/question.controller.js
 
-import Question from "../models/Question.js";
+const Question = require('../models/Question');
 
 /**
  * Create a new Question
  * @access Private (Admin)
  * @route POST /api/questions
  */
-export const createQuestion = async (req, res) => {
+const createQuestion = async (req, res) => {
   try {
     const { categoryID, questionText, answerOptions, correctAnswer } = req.body;
 
@@ -28,7 +28,7 @@ export const createQuestion = async (req, res) => {
  * @access Private (Admin)
  * @route GET /api/questions
  */
-export const getAllQuestions = async (req, res) => {
+const getAllQuestions = async (req, res) => {
   try {
     const questions = await Question.getAllQuestions();
     return res.status(200).json({ success: true, data: questions });
@@ -42,7 +42,7 @@ export const getAllQuestions = async (req, res) => {
  * @access Public
  * @route GET /api/questions/category/:id
  */
-export const getQuestionsByCategory = async (req, res) => {
+const getQuestionsByCategory = async (req, res) => {
   try {
     const { id } = req.params;
     const questions = await Question.getQuestionsByCategory(id);
@@ -57,7 +57,7 @@ export const getQuestionsByCategory = async (req, res) => {
  * @access Private (Admin)
  * @route PUT /api/questions/:id
  */
-export const updateQuestion = async (req, res) => {
+const updateQuestion = async (req, res) => {
   try {
     const { categoryID, questionText, answerOptions, correctAnswer } = req.body;
     const id = req.params.id;
@@ -83,7 +83,7 @@ export const updateQuestion = async (req, res) => {
  * @access Private (Admin)
  * @route DELETE /api/questions/:id
  */
-export const deleteQuestion = async (req, res) => {
+const deleteQuestion = async (req, res) => {
   try {
     const id = req.params.id;
     const question = await Question.deleteQuestion(id);
@@ -92,4 +92,12 @@ export const deleteQuestion = async (req, res) => {
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message }); 
   }
+};
+
+module.exports = {
+  createQuestion,
+  getAllQuestions,
+  getQuestionsByCategory,
+  updateQuestion,
+  deleteQuestion
 };
