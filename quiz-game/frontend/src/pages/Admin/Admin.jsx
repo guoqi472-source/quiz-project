@@ -1,10 +1,37 @@
-import React from 'react'
+import AppShell from '../../components/AppShell'
+import { useAuth } from '../../context/useAuth'
 
 function Admin() {
+  const { user } = useAuth()
+
   return (
-    <div>
-      Admin Page
-    </div>
+    <AppShell
+      eyebrow="Admin-only route"
+      title="Admin access granted"
+      description="This page is only reachable when the frontend session is authenticated and the resolved user role is admin."
+    >
+      <section className="content-grid">
+        <article className="panel-card">
+          <h2>Admin session</h2>
+          <p>
+            <strong>{user?.username}</strong> is authenticated as an admin.
+          </p>
+          <p>
+            Category and question write routes on the backend now require the
+            same JWT + admin middleware combination.
+          </p>
+        </article>
+
+        <article className="panel-card">
+          <h2>Backend access control now enforced</h2>
+          <ul className="feature-list">
+            <li>Category create, update, and delete require admin auth</li>
+            <li>Question create, list-all, update, and delete require admin auth</li>
+            <li>Public category-based question fetch no longer returns correct answers</li>
+          </ul>
+        </article>
+      </section>
+    </AppShell>
   )
 }
 
