@@ -328,6 +328,12 @@ input {
   border: 1px solid rgba(248, 113, 113, 0.24);
 }
 
+.alert.success {
+  background: rgba(22, 101, 52, 0.28);
+  border-color: rgba(74, 222, 128, 0.42);
+  color: #bbf7d0;
+}
+
 .helper-copy a {
   color: #7dd3fc;
 }

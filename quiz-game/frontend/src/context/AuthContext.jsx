@@ -113,6 +113,16 @@ export function AuthProvider({ children }) {
     return data.user
   }
 
+  async function adminRegister(payload) {
+    const data = await apiRequest('/auth/admin/register', {
+      method: 'POST',
+      body: payload,
+      token: state.token,
+    })
+
+    return data.user
+  }
+
   function logout() {
     clearStoredSession()
     dispatch({ type: 'AUTH_CLEARED' })
@@ -126,6 +136,7 @@ export function AuthProvider({ children }) {
     login: (credentials) => authenticate('/auth/login', credentials),
     register: (payload) => authenticate('/auth/register', payload),
     adminLogin: (credentials) => authenticate('/auth/admin/login', credentials),
+    adminRegister,
     logout,
   }
 
