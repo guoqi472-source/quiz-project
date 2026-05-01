@@ -72,6 +72,14 @@ export default function AppShell({
                 >
                   Register
                 </NavLink>
+                <NavLink
+                  to="/admin/login"
+                  className={({ isActive }) =>
+                    `nav-link${isActive ? ' active' : ''}`
+                  }
+                >
+                  Admin
+                </NavLink>
               </>
             )}
           </nav>

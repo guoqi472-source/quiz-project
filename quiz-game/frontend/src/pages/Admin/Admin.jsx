@@ -28,6 +28,7 @@ function Admin() {
             <li>Category create, update, and delete require admin auth</li>
             <li>Question create, list-all, update, and delete require admin auth</li>
             <li>Public category-based question fetch no longer returns correct answers</li>
+            <li>Admin login uses a dedicated /api/auth/admin/login endpoint</li>
           </ul>
         </article>
       </section>

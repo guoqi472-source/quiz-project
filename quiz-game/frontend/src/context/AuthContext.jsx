@@ -125,6 +125,7 @@ export function AuthProvider({ children }) {
     isAdmin: state.user?.role === 'admin',
     login: (credentials) => authenticate('/auth/login', credentials),
     register: (payload) => authenticate('/auth/register', payload),
+    adminLogin: (credentials) => authenticate('/auth/admin/login', credentials),
     logout,
   }
 

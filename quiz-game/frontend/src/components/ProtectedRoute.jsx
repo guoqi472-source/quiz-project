@@ -10,9 +10,10 @@ export default function ProtectedRoute({ requireRole }) {
   }
 
   if (!isAuthenticated) {
+    const loginPath = requireRole === 'admin' ? '/admin/login' : '/login'
     return (
       <Navigate
-        to="/login"
+        to={loginPath}
         replace
         state={{ from: location.pathname }}
       />
