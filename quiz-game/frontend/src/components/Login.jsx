@@ -76,7 +76,16 @@ export default function Login() {
               )}
             </label>
 
-            {serverError && <p className="alert error">{serverError}</p>}
+            {serverError && (
+              <>
+                <p className="alert error">{serverError}</p>
+                {serverError.toLowerCase().includes('admin') && (
+                  <p className="helper-copy">
+                    Are you an admin? <Link to="/admin/login">Sign in here</Link>.
+                  </p>
+                )}
+              </>
+            )}
 
             <button className="primary-button" type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Signing in...' : 'Log in'}

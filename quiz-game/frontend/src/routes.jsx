@@ -1,5 +1,7 @@
 // src/app/routes.js
 import { createBrowserRouter } from 'react-router-dom'
+import AdminLogin from './components/AdminLogin'
+import AdminRegister from './components/AdminRegister'
 import AppShell from './components/AppShell'
 import Login from './components/Login'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -26,6 +28,10 @@ export const router = createBrowserRouter([
         path: '/register',
         element: <Register />,
       },
+      {
+        path: '/admin/login',
+        element: <AdminLogin />,
+      },
     ],
   },
   {
@@ -43,6 +49,10 @@ export const router = createBrowserRouter([
       {
         path: '/admin',
         element: <Admin />,
+      },
+      {
+        path: '/admin/register',
+        element: <AdminRegister />,
       },
     ],
   },
