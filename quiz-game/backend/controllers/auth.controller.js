@@ -31,21 +31,42 @@ exports.register = async (req, res) => {
   }
 };
 
+const loginWithRole = async (req, res, expectedRole) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return sendError(res, 400, 'email and password are required');
+  }
+
+  const user = await User.findOne({ email });
+  if (!user) return sendError(res, 401, 'invalid credentials');
+
+  const ok = await user.comparePassword(password);
+  if (!ok) return sendError(res, 401, 'invalid credentials');
+
+  if (user.role !== expectedRole) {
+    const message =
+      expectedRole === 'admin'
+        ? 'this account does not have admin access'
+        : 'admin accounts must use the admin login page';
+    return sendError(res, 403, message);
+  }
+
+  const token = signToken(user);
+  return sendSuccess(res, { token, user: user.toSafeJSON() });
+};
+
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) {
-      return sendError(res, 400, 'email and password are required');
-    }
+    return await loginWithRole(req, res, 'user');
+  } catch (err) {
+    console.error(err);
+    return sendError(res, 500, 'server error');
+  }
+};
 
-    const user = await User.findOne({ email });
-    if (!user) return sendError(res, 401, 'invalid credentials');
-
-    const ok = await user.comparePassword(password);
-    if (!ok) return sendError(res, 401, 'invalid credentials');
-
-    const token = signToken(user);
-    return sendSuccess(res, { token, user: user.toSafeJSON() });
+exports.loginAdmin = async (req, res) => {
+  try {
+    return await loginWithRole(req, res, 'admin');
   } catch (err) {
     console.error(err);
     return sendError(res, 500, 'server error');
