@@ -1,3 +1,5 @@
+import getToken from './getToken';
+
 const DEFAULT_API_BASE_URL = 'http://localhost:5001/api'
 
 export class ApiError extends Error {
@@ -40,3 +42,58 @@ export async function apiRequest(
 
   return payload.data
 }
+
+
+// ================= ======================// 
+
+export async function getDashboardInfo() {
+  const token = getToken();
+
+  try {
+    return await apiRequest('/dashboard-info', {
+      method: 'GET',
+      token,
+    });
+
+  } catch (error) {
+    console.warn('API call failed, using fallback function:', error.message);
+
+    return [
+      { label: "TOTAL QUESTIONS", value: 100, unit: "" },
+      { label: "ACTIVE USERS", value: 50, unit: "" },
+      { label: "AVG SCORE", value: 10, unit: "%" },
+      { label: "CATEGORIES", value: 16, unit: "" }
+    ];
+  }
+}
+
+export function getAdminQuestions() {
+
+  const token = getToken();
+
+  return apiRequest('/questions', {
+    method: 'GET',
+    token,
+  });
+}
+
+export function getAllCategories() {
+
+  const token = getToken();
+
+  return apiRequest('/categories', {
+    method: 'GET',
+    token,
+  });
+
+}
+
+export function getAllUsers() {
+  const token = getToken();
+
+  return apiRequest('/users', {
+    method: 'GET',
+    token,
+  });
+}
+
