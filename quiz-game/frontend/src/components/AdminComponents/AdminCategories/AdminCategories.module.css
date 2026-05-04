@@ -1,0 +1,83 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.createCategory {
+  display: flex;
+	padding-right: 2rem;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.createCategory > .input {
+  flex: 1;
+	min-width: 0;
+	padding: 1rem 1.5rem;
+	border-radius: 1rem;
+	font-size: large;
+
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--t1);
+}
+
+.createCategory > .input:focus {
+  border-color: var(--accent);
+}
+
+.createCategory > button {
+  padding: 1rem 3rem;
+	font-size: large;
+	border-radius: 1.5rem;
+  border: none;
+
+	background: var(--accent);
+  color: var(--cta-text);
+
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.createCategory > button:hover {
+  background: var(--accent-dim);
+}
+
+.categoryList {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  align-content: start;
+}
+
+.categoryList > .card {
+  aspect-ratio: 1 / 1;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px;
+
+  font-size: larger;
+  font-weight: bolder;
+  color: var(--t1);
+
+  transition: 0.2s;
+
+  cursor: pointer;
+  text-align: center;
+
+}
+
+.card:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}

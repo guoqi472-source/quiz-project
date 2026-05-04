@@ -1,0 +1,57 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	background: var(--surface);
+  border-right: 1px solid var(--border);
+	padding: 1rem;
+
+	position: sticky;
+	top: var(--nav-height);
+	height: 100vh;
+	z-index: 1000;
+
+}
+
+.nav {
+	all: unset;
+	display: block;
+
+	padding: 0.5rem;
+	border-radius: 0.5em;  
+
+	color: var(--t2);
+
+	cursor: pointer;
+  transition: 0.2s;
+
+  border: 0.0625rem solid transparent;
+}
+
+.nav:hover {
+  background: var(--raised);
+  color: var(--t1);
+  border-color: var(--border);
+}
+
+.active {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  border-color: var(--border);
+  font-weight: bolder;
+}
+
+
+@media (max-width: 768px) {
+	.container {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+
+		height: fit-content;
+
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+}
