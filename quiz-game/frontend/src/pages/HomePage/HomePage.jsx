@@ -1,0 +1,49 @@
+import styles from "./HomePage.module.css";
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer";
+import HeroSection from "./HeroSection/HeroSection";
+import AboutSection from "./AboutSection/AboutSection";
+import CategorySection from "./CategorySection/CategorySection";
+import ReviewSection from "./ReviewSection/ReviewSection";
+import ActionSection from "./ActionSection/ActionSection";
+
+function HomePage() {
+
+  const scrollTo = (id) => {
+    document.querySelector(`#${id}`)?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const navLinks = [
+    { id: "features", label: "Features" },
+    { id: "categories", label: "Categories" },
+    { id: "reviews", label: "Reviews" },
+  ]
+
+  return (
+    <main className="app-layout">
+
+      <Navbar 
+        links={navLinks} 
+        onScroll={scrollTo} 
+      />
+      <div className={styles.container}>
+        <HeroSection scrollTo={scrollTo}  />
+
+        <AboutSection />
+
+        <CategorySection />
+
+        <ReviewSection />
+
+        <ActionSection scrollTo={scrollTo}  />
+      </div>
+
+      <Footer />
+
+    </main>
+  )
+}
+
+export default HomePage
