@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import AppShell from '../../components/AppShell'
 import { useAuth } from '../../context/useAuth'
 
-function Home() {
+function AuthPage() {
   const { isAuthenticated, isAdmin, user } = useAuth()
 
   return (
@@ -78,4 +78,4 @@ function Home() {
   )
 }
 
-export default Home
+export default AuthPage
