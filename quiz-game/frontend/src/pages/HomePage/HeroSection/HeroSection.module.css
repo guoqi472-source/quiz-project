@@ -1,0 +1,123 @@
+.heroSection {
+    min-height: calc(100vh - var(--nav-height));
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.heroSection > h1 {
+    font-size: clamp(42px, 6vw, 92px);
+    color: var(--t1);
+}
+
+.heroSection > h1:nth-child(2) {
+    font-size: clamp(42px, 6vw, 92px);
+    color: var(--accent);
+}
+
+.heroSection > p {
+  text-align: center;
+  max-width: 620px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 1rem;
+}
+
+.heroSection > span {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.heroSection > span > a, .heroSection > span > button {
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  color: var(--cta-text);
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+	border: none;
+}
+
+.heroSection > span > button {
+	background: transparent;
+	color: var(--t1);
+	border: 2px solid var(--border);
+}
+
+.heroSection > span > a:hover {
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+}
+
+.heroSection span button:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+
+/* ========================================== */
+
+.heroSectionFeatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin-top: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+
+  width: 90%;
+  text-align: center;
+
+  cursor: default;
+}
+
+.heroSectionFeatures > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 1.5rem 3rem;
+  color: var(--t2);
+  transition: 0.2s;
+
+  border-right: 2px solid var(--border);
+}
+
+.heroSectionFeatures > span:last-child {
+  border-right: none;
+}
+
+.heroSectionFeatures > span > h1 {
+  color: var(--t1);
+  font-weight: bolder;
+}
+.heroSectionFeatures > span > p {
+  color: var(--t3);
+}
+
+.heroSectionFeatures > span:hover {
+  background: var(--raised);
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+  }
+  .heroSectionFeatures {
+    flex-direction: column;
+    width: 80%;
+  }
+
+  .heroSectionFeatures > span {
+    border-right: none;
+    border-bottom: 1px solid var(--border);    
+    padding: 2rem;
+  }
+}

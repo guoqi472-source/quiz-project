@@ -1,5 +1,57 @@
+[data-theme="dark"] {
+  --bg:#060C18;                                     /* Main app background */
+  --surface:#0D1425;                                /* Background for cards, panels, sidebar */
+  --raised:#141D30;                                 /* Used for hover states, active elements, modals */
+  --border:#1E2D48;                                 /* Used for card outlines, dividers and input borders */
+  --accent:#38BDF8;                                 /* Used for buttons, links, active states and highlights */
+  --accent-dim:#0EA5E9;                             /* Used for button hover, highlights */
+  --accent-rgb: 56,189,248;                           /* Used for transparent effects like glows and shadows */
+  --t1:#E0F2FE;                                     /* Used for main texts, headings */
+  --t2:#7BA8C4;                                     /* Used for secondary texts, descriptions and labels */
+  --t3:#3A6080;                                     /* Used for disabled text, placeholders */
+  --font-display:'Plus Jakarta Sans', sans-serif;     /* Used for headings like h1, h2 */
+  --font-body:'Plus Jakarta Sans', sans-serif;        /* Used for p, texts, labels */
+  --cta-text:#060C18;                               /* Used for text inside buttons */
+  --danger: #ef4444;
+}
+
+:root{ 
+  --bg:#F0F8FF;
+  --surface:#FFFFFF;
+  --raised:#E0F2FE;
+  --border:#BAE6FD;
+  --accent:#0284C7;
+  --accent-dim:#0369A1;
+  --accent-rgb:2,132,199;
+  --t1:#0C1A2E;
+  --t2:#4A6880;
+  --t3:#90B0C8;
+  --font-display:'Plus Jakarta Sans', sans-serif;
+  --font-body:'Plus Jakarta Sans', sans-serif;
+  --cta-text:#FFFFFF;
+  --danger: #ef4444;
+
+  --nav-height: 68px;
+}
+
+body{
+  font-family:var(--font-body);
+  background: var(--bg);
+  color: var(--t1);
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout > *:not(:first-child):not(:last-child) {
+  flex: 1;
 }

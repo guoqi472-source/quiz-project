@@ -1,0 +1,28 @@
+
+
+.pageContent {
+	display: flex;
+  flex: 1;
+	border: 1px solid red;
+}
+
+.pageContent > :first-child {
+  flex: 1;
+  max-width: 15rem;
+}
+
+.pageContent > :last-child {
+	flex: 2;
+}
+
+@media (max-width: 768px) {
+  .pageContent {
+    flex-direction: column;
+  }
+
+  .pageContent > :first-child,
+  .pageContent > :last-child {
+    flex: unset;
+    max-width: 100%;
+  }
+}

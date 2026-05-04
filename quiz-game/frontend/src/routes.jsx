@@ -2,31 +2,39 @@
 import { createBrowserRouter } from 'react-router-dom'
 import AdminLogin from './components/AdminLogin'
 import AdminRegister from './components/AdminRegister'
-import AppShell from './components/AppShell'
-import Login from './components/Login'
+//import AppShell from './components/AppShell'
+import LoginPage from './pages/LoginPage/LoginPage'
+import RegisterPage from './pages/RegisterPage/RegisterPage'
+
 import ProtectedRoute from './components/ProtectedRoute'
 import PublicOnlyRoute from './components/PublicOnlyRoute'
-import Quiz from './components/Quiz'
-import Register from './components/Register'
-import Admin from './pages/Admin/Admin'
-import Home from './pages/Home/Home'
+
+import AdminPage from './pages/AdminPage/AdminPage'
+import HomePage from './pages/HomePage/HomePage'
+import UserPage from './pages/UserPage/UserPage'
 import NotFound from './pages/NotFound/NotFound'
+
+import AuthPage from './pages/AuthPage/AuthPage'
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <Home />,
+    path: '/auth-page',
+    element: <AuthPage />,
   },
   {
     element: <PublicOnlyRoute />,
     children: [
       {
+        path: '/',
+        element: <HomePage />,
+      },
+      {
         path: '/login',
-        element: <Login />,
+        element: <LoginPage />,
       },
       {
         path: '/register',
-        element: <Register />,
+        element: <RegisterPage />,
       },
       {
         path: '/admin/login',
@@ -38,9 +46,9 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       {
-        path: '/play',
-        element: <Quiz />,
-      },
+        path: '/user',
+        element: <UserPage />
+      }
     ],
   },
   {
@@ -48,7 +56,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/admin',
-        element: <Admin />,
+        element: <AdminPage />,
       },
       {
         path: '/admin/register',
@@ -59,13 +67,7 @@ export const router = createBrowserRouter([
   {
     path: '*',
     element: (
-      <AppShell
-        eyebrow="Lost route"
-        title="That page does not exist"
-        description="The address you entered does not map to a route in the current app."
-      >
         <NotFound />
-      </AppShell>
     ),
   },
 ])

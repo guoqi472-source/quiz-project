@@ -1,0 +1,88 @@
+.actionSection {
+  min-height: calc(90vh - var(--nav-height));
+
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+
+	display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionSection > div p:first-child {
+  color: var(--accent);
+	font-weight: bolder;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+	margin-bottom: 1rem;
+}
+
+.actionSection > div {
+	background-color: var(--surface);
+  border-radius: 24px;
+	padding: 7rem 19rem;
+  margin: 0 auto;
+}
+
+.actionSection > div > p:nth-child(4) {
+		margin-top: 1rem;
+		margin-bottom: 1rem;
+	}
+
+.actionSection > div > h1 {
+	font-size: clamp(35px, 6vw, 70px);
+	color: var(--t1);		
+}
+
+.actionSection > div > p {
+  text-align: center;
+  max-width: 620px;
+  line-height: 1.5;
+  color: var(--t2);
+  margin-bottom: 1rem;
+}
+
+.actionSection > div  > span {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+.actionSection > div  > span > a, 
+.actionSection > div  > span > button {
+  padding: 1rem 1.5rem;
+  background: var(--accent);
+  color: var(--cta-text);
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+	border: none;
+}
+
+.actionSection > div > span > button {
+	background: transparent;
+	color: var(--t1);
+	border: 2px solid var(--border);
+}
+
+.actionSection > div > span > a:hover {
+  background: var(--accent-dim);
+  transform: translateY(-2px);
+}
+
+.actionSection > div span button:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 768px) {
+	.actionSection > div {
+		padding: 4rem 2rem;
+	}
+
+}
