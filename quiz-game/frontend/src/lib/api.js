@@ -97,3 +97,22 @@ export function getAllUsers() {
   });
 }
 
+export function getQuizQuestions(categoryId) {
+  const token = getToken();
+
+  return apiRequest(`/quiz/category/${categoryId}`, {
+    method: 'GET',
+    token,
+  });
+}
+
+export function submitQuizAttempt({ categoryId, answers }) {
+  const token = getToken();
+
+  return apiRequest('/quiz/submit', {
+    method: 'POST',
+    token,
+    body: { categoryId, answers },
+  });
+}
+
