@@ -88,6 +88,16 @@ export function getAllCategories() {
 
 }
 
+export function createCategory(categoryName) {
+  const token = getToken();
+
+  return apiRequest('/categories', {
+    method: 'POST',
+    token,
+    body: { categoryName },
+  });
+}
+
 export function getAllUsers() {
   const token = getToken();
 
