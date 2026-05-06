@@ -43,7 +43,7 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <ProtectedRoute />,
+    element: <ProtectedRoute requireRole="user" />,
     children: [
       {
         path: '/user',
