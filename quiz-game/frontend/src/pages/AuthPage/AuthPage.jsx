@@ -51,7 +51,7 @@ function AuthPage() {
 
             {isAuthenticated && (
               <>
-                <Link className="primary-button" to="/play">
+                <Link className="primary-button" to="/user">
                   Open player route
                 </Link>
                 {isAdmin && (
