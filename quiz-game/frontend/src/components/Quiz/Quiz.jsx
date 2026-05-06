@@ -104,7 +104,7 @@ export default function Quiz() {
     if (!currentQuestion) return;
 
     setAnswerLocked(true);
-    setNotice('Answer locked.');
+    setNotice('Answer submitted.');
     setAnswers((prev) => {
       const next = [...prev];
       next[currentIndex] = {
