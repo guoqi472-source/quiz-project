@@ -1,5 +1,6 @@
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
+import Quiz from "../../components/Quiz/Quiz";
 import styles from "./UserPage.module.css";
 
 function UserPage() {
@@ -9,9 +10,7 @@ function UserPage() {
       <Navbar />
 
       <div className={styles.container}>
-        <h1>User Page.</h1>
-
-        <p>Can start here to allow button that will load the Quiz component here!</p>
+        <Quiz />
       </div>
 
       <Footer />

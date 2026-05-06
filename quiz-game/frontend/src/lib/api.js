@@ -88,12 +88,41 @@ export function getAllCategories() {
 
 }
 
+export function createCategory(categoryName) {
+  const token = getToken();
+
+  return apiRequest('/categories', {
+    method: 'POST',
+    token,
+    body: { categoryName },
+  });
+}
+
 export function getAllUsers() {
   const token = getToken();
 
   return apiRequest('/users', {
     method: 'GET',
     token,
+  });
+}
+
+export function getQuizQuestions(categoryId) {
+  const token = getToken();
+
+  return apiRequest(`/quiz/category/${categoryId}`, {
+    method: 'GET',
+    token,
+  });
+}
+
+export function submitQuizAttempt({ categoryId, answers }) {
+  const token = getToken();
+
+  return apiRequest('/quiz/submit', {
+    method: 'POST',
+    token,
+    body: { categoryId, answers },
   });
 }
 

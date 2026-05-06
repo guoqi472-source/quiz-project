@@ -1,4 +1,4 @@
-import { getAllCategories } from "../../../lib/api";
+import { createCategory, getAllCategories } from "../../../lib/api";
 import styles from "./AdminCategories.module.css"
 import { useState, useEffect } from "react";
 
@@ -7,6 +7,8 @@ function AdminCategories() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [createLoading, setCreateLoading] = useState(false);
+  const [createError, setCreateError] = useState("");
 
   useEffect( () => {
     async function fetchAllCategories() {
@@ -27,6 +29,29 @@ function AdminCategories() {
 
   const categories = data ?? [];
 
+  const handleCreateCategory = async (event) => {
+    event.preventDefault();
+
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
+      setCreateError("Category name cannot be empty.");
+      return;
+    }
+
+    try {
+      setCreateLoading(true);
+      setCreateError("");
+
+      const newCategory = await createCategory(trimmedValue);
+      setData((prev) => [newCategory, ...(prev ?? [])]);
+      setValue("");
+    } catch (error) {
+      setCreateError(error.message || "Failed to create category");
+    } finally {
+      setCreateLoading(false);
+    }
+  };
+
   if (loading) {
     return <section className={styles.container}>Loading Categories...</section>;
   }
@@ -36,19 +61,27 @@ function AdminCategories() {
   
   return (
     <section className={styles.container}>
-      <div className={styles.createCategory}>
+      <form className={styles.createCategory} onSubmit={handleCreateCategory}>
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Create category... << STILL NEEDS TO BE IMPLEMENTED >>"
+          placeholder="Create category..."
           className={styles.input}
+          aria-invalid={createError ? "true" : "false"}
         />
 
-        <button> Create </button>
-      </div>
+        <button type="submit" disabled={createLoading || !value.trim()}>
+          {createLoading ? "Creating..." : "Create"}
+        </button>
+      </form>
+      {createError && (
+        <p className={`${styles.feedback} ${styles.feedbackError}`}>
+          {createError}
+        </p>
+      )}
       <div className={styles.categoryList}>
         {categories.map((category) => (
-          <div key={category.id} className={styles.card}>
+          <div key={category._id} className={styles.card}>
             {category.categoryName}
           </div>
         ))}

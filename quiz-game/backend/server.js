@@ -7,6 +7,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth.routes');
 const categoryRoutes = require('./routes/category.routes');
 const questionRoutes = require('./routes/question.routes');
+const quizRoutes = require('./routes/quiz.routes');
 const usersRoutes = require('./routes/users.routes');
 
 const app = express();
@@ -24,6 +25,7 @@ app.get('/api/health', (req, res) =>
 
 app.use('/api/categories', categoryRoutes);
 app.use('/api/questions', questionRoutes);
+app.use('/api/quiz', quizRoutes);
 app.use('/api/users', usersRoutes);
 
 const PORT = process.env.PORT || 5000;

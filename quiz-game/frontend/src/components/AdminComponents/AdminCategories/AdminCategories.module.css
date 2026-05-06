@@ -45,6 +45,21 @@
   background: var(--accent-dim);
 }
 
+.createCategory > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--t2);
+}
+
+.feedbackError {
+  color: var(--danger);
+}
+
 .categoryList {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
