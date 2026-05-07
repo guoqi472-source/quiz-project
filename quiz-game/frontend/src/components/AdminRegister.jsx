@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
-import AppShell from './AppShell'
+import styles from './AdminRegister.module.css'
 import { useAuth } from '../context/useAuth'
 
 const adminRegisterSchema = z
@@ -44,7 +44,6 @@ export default function AdminRegister() {
   async function onSubmit(values) {
     setServerError('')
     setCreatedAdmin(null)
-
     try {
       const created = await adminRegister({
         username: values.username,
@@ -59,85 +58,118 @@ export default function AdminRegister() {
   }
 
   return (
-    <AppShell
-      eyebrow="Admin console"
-      title="Create another admin"
-      description="Only an authenticated admin can promote a new admin. The current admin session stays signed in; the new admin can log in via the admin login page."
-    >
-      <section className="content-grid single-column">
-        <article className="panel-card form-card">
-          <p className="helper-copy">
-            You are signed in as <strong>{user?.username}</strong>.
-          </p>
+    <div className={styles.shell}>
+      <div className={`${styles.orb} ${styles.orbLeft}`} aria-hidden="true" />
+      <div className={`${styles.orb} ${styles.orbRight}`} aria-hidden="true" />
 
-          <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
-            <label className="field">
-              <span>Username</span>
-              <input
-                type="text"
-                placeholder="newadmin"
-                {...register('username')}
-              />
-              {errors.username && (
-                <small className="field-error">{errors.username.message}</small>
+      <div className={styles.surface}>
+        <header className={styles.header}>
+          <Link className={styles.brand} to="/admin">
+            <span className={styles.brandMark}>Q</span>
+            <span className={styles.brandText}>
+              <strong>Quiz Game</strong>
+              <small>Admin console</small>
+            </span>
+          </Link>
+          <nav className={styles.nav}>
+            <Link className={styles.navLink} to="/admin">Dashboard</Link>
+          </nav>
+        </header>
+
+        <main className={styles.main}>
+          <section className={styles.heroCard}>
+            <p className={styles.eyebrow}>Admin tools</p>
+            <h1 className={styles.heroTitle}>Create another admin</h1>
+            <p className={styles.heroCopy}>
+              Only an authenticated admin can promote a new admin. Your current admin
+              session stays signed in; the new admin can log in via the admin login page.
+            </p>
+          </section>
+
+          <article className={styles.formCard}>
+            <p className={styles.helperCopy}>
+              You are signed in as <strong>{user?.username}</strong>.
+            </p>
+
+            <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
+              <label className={styles.field}>
+                <span>Username</span>
+                <input
+                  type="text"
+                  placeholder="newadmin"
+                  autoComplete="username"
+                  {...register('username')}
+                />
+                {errors.username && (
+                  <small className={styles.fieldError}>{errors.username.message}</small>
+                )}
+              </label>
+
+              <label className={styles.field}>
+                <span>Email</span>
+                <input
+                  type="email"
+                  placeholder="newadmin@quizgame.local"
+                  autoComplete="email"
+                  {...register('email')}
+                />
+                {errors.email && (
+                  <small className={styles.fieldError}>{errors.email.message}</small>
+                )}
+              </label>
+
+              <label className={styles.field}>
+                <span>Password</span>
+                <input
+                  type="password"
+                  placeholder="At least 8 characters"
+                  autoComplete="new-password"
+                  {...register('password')}
+                />
+                {errors.password && (
+                  <small className={styles.fieldError}>{errors.password.message}</small>
+                )}
+              </label>
+
+              <label className={styles.field}>
+                <span>Confirm password</span>
+                <input
+                  type="password"
+                  placeholder="Repeat the password"
+                  autoComplete="new-password"
+                  {...register('confirmPassword')}
+                />
+                {errors.confirmPassword && (
+                  <small className={styles.fieldError}>
+                    {errors.confirmPassword.message}
+                  </small>
+                )}
+              </label>
+
+              {serverError && (
+                <p className={styles.alertError}>{serverError}</p>
               )}
-            </label>
-
-            <label className="field">
-              <span>Email</span>
-              <input
-                type="email"
-                placeholder="newadmin@quizgame.local"
-                {...register('email')}
-              />
-              {errors.email && (
-                <small className="field-error">{errors.email.message}</small>
+              {createdAdmin && (
+                <p className={styles.alertSuccess}>
+                  Admin <strong>{createdAdmin.username}</strong> ({createdAdmin.email}) created successfully.
+                </p>
               )}
-            </label>
 
-            <label className="field">
-              <span>Password</span>
-              <input
-                type="password"
-                placeholder="At least 8 characters"
-                {...register('password')}
-              />
-              {errors.password && (
-                <small className="field-error">{errors.password.message}</small>
-              )}
-            </label>
+              <button
+                className={styles.primaryButton}
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Creating admin...' : 'Create admin account'}
+              </button>
+            </form>
 
-            <label className="field">
-              <span>Confirm password</span>
-              <input
-                type="password"
-                placeholder="Repeat the password"
-                {...register('confirmPassword')}
-              />
-              {errors.confirmPassword && (
-                <small className="field-error">
-                  {errors.confirmPassword.message}
-                </small>
-              )}
-            </label>
-
-            {serverError && <p className="alert error">{serverError}</p>}
-            {createdAdmin && (
-              <p className="alert success">
-                Admin <strong>{createdAdmin.username}</strong> ({createdAdmin.email}) created successfully.
-              </p>
-            )}
-
-            <button className="primary-button" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Creating admin...' : 'Create admin account'}
-            </button>
-          </form>
-
-          <p className="helper-copy">
-            <Link to="/admin">Back to admin dashboard</Link>
-          </p>
-        </article>
-      </section>
-    </AppShell>
+            <p className={styles.helperCopy}>
+              <Link to="/admin">Back to admin dashboard</Link>
+            </p>
+          </article>
+        </main>
+      </div>
+    </div>
   )
 }
