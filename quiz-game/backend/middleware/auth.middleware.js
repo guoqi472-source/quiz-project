@@ -8,7 +8,9 @@ exports.requireAuth = async (req, res, next) => {
     const token = header.startsWith('Bearer ') ? header.slice(7) : null;
     if (!token) return sendError(res, 401, 'missing token');
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const payload = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ['HS256'],
+    });
     const user = await User.findById(payload.userId);
     if (!user) return sendError(res, 401, 'user no longer exists');
 
