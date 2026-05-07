@@ -250,8 +250,7 @@ export default function Quiz() {
           <div className={styles.panelHeader}>
             <h3>Select a category</h3>
             <p>
-              Each quiz includes 6-10 questions
-              from your chosen category.
+              Each quiz includes 10 random questions from your chosen category.
             </p>
           </div>
 
