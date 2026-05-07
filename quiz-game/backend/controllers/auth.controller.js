@@ -15,6 +15,9 @@ const validateRegistrationInput = ({ username, email, password }) => {
   if (!username || !email || !password) {
     return 'username, email, and password are required';
   }
+  if (typeof username !== 'string') {
+    return 'username must be a string';
+  }
   if (typeof email !== 'string' || !EMAIL_REGEX.test(email)) {
     return 'email format is invalid';
   }
@@ -25,9 +28,24 @@ const validateRegistrationInput = ({ username, email, password }) => {
 };
 
 const createUserWithRole = async (req, res, role) => {
-  const { username, email, password } = req.body;
-  const validationError = validateRegistrationInput({ username, email, password });
+  const { username: rawUsername, email: rawEmail, password } = req.body;
+  const validationError = validateRegistrationInput({
+    username: rawUsername,
+    email: rawEmail,
+    password,
+  });
   if (validationError) return sendError(res, 400, validationError);
+
+  // Normalize before the duplicate check so 'Foo@Bar.com ' and 'foo@bar.com'
+  // collide rather than slipping through to create duplicate accounts.
+  // The User schema applies the same trim/lowercase on save, so the values
+  // we query on match the values that will be stored.
+  const username = rawUsername.trim();
+  const email = rawEmail.trim().toLowerCase();
+
+  if (username.length < 3 || username.length > 30) {
+    return sendError(res, 400, 'username must be between 3 and 30 characters');
+  }
 
   const existing = await User.findOne({ $or: [{ email }, { username }] });
   if (existing) return sendError(res, 409, 'username or email already in use');
@@ -56,13 +74,17 @@ exports.registerAdmin = async (req, res) => {
 };
 
 const loginWithRole = async (req, res, expectedRole) => {
-  const { email, password } = req.body;
-  if (!email || !password) {
+  const { email: rawEmail, password } = req.body;
+  if (!rawEmail || !password) {
     return sendError(res, 400, 'email and password are required');
   }
-  if (typeof email !== 'string' || typeof password !== 'string') {
+  if (typeof rawEmail !== 'string' || typeof password !== 'string') {
     return sendError(res, 400, 'email and password must be strings');
   }
+
+  // Normalize email so 'Foo@Bar.com' and 'foo@bar.com' resolve to the same
+  // stored account (schema saves emails lowercase + trimmed).
+  const email = rawEmail.trim().toLowerCase();
 
   const user = await User.findOne({ email });
   if (!user) return sendError(res, 401, 'invalid credentials');
