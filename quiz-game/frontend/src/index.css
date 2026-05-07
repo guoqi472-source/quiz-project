@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
 
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   --bg:#060C18;                                     /* Main app background */
   --surface:#0D1425;                                /* Background for cards, panels, sidebar */
   --raised:#141D30;                                 /* Used for hover states, active elements, modals */
@@ -17,7 +17,7 @@
   --danger: #ef4444;
 }
 
-:root{ 
+{ 
   --bg:#F0F8FF;
   --surface:#FFFFFF;
   --raised:#E0F2FE;

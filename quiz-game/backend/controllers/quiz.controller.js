@@ -6,11 +6,7 @@ const Question = require('../models/Question');
 const Score = require('../models/Score');
 const { sendSuccess, sendError } = require('../utils/response');
 
-const MIN_QUIZ_QUESTIONS = 6;
-const MAX_QUIZ_QUESTIONS = 10;
-
-const getRandomIntInclusive = (min, max) =>
-  Math.floor(Math.random() * (max - min + 1)) + min;
+const QUIZ_QUESTION_COUNT = 10;
 
 /**
  * Get a randomized quiz for a category
@@ -33,12 +29,15 @@ exports.getQuizQuestions = async (req, res) => {
       isActive: true,
     });
 
-    if (totalAvailable < MIN_QUIZ_QUESTIONS) {
-      return sendError(res, 400, 'not enough active questions in this category');
+    if (totalAvailable < QUIZ_QUESTION_COUNT) {
+      return sendError(
+        res,
+        400,
+        'need at least 10 active questions in this category'
+      );
     }
 
-    const maxQuestions = Math.min(MAX_QUIZ_QUESTIONS, totalAvailable);
-    const quizLength = getRandomIntInclusive(MIN_QUIZ_QUESTIONS, maxQuestions);
+    const quizLength = QUIZ_QUESTION_COUNT;
 
     const questions = await Question.aggregate([
       {
@@ -79,15 +78,8 @@ exports.submitQuizAttempt = async (req, res) => {
       return sendError(res, 400, 'invalid category id');
     }
 
-    if (
-      answers.length < MIN_QUIZ_QUESTIONS ||
-      answers.length > MAX_QUIZ_QUESTIONS
-    ) {
-      return sendError(
-        res,
-        400,
-        'quiz length must be between 6 and 10 answers'
-      );
+    if (answers.length !== QUIZ_QUESTION_COUNT) {
+      return sendError(res, 400, 'quiz length must be 10 answers');
     }
 
     const category = await Category.findById(categoryId);
