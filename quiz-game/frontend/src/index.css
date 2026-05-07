@@ -1,4 +1,4 @@
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   --bg:#060C18;                                     /* Main app background */
   --surface:#0D1425;                                /* Background for cards, panels, sidebar */
   --raised:#141D30;                                 /* Used for hover states, active elements, modals */
