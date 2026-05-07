@@ -149,6 +149,12 @@ export default function AdminRegister() {
               {serverError && (
                 <p className={styles.alertError}>{serverError}</p>
               )}
+              {serverError.toLowerCase().includes('disabled') && (
+                <p className={styles.helperCopy}>
+                  Use the seed script (<code>npm run seed:admin</code>) on the
+                  backend to bootstrap an admin in this environment.
+                </p>
+              )}
               {createdAdmin && (
                 <p className={styles.alertSuccess}>
                   Admin <strong>{createdAdmin.username}</strong> ({createdAdmin.email}) created successfully.
