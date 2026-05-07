@@ -15,12 +15,9 @@ function Navbar({ links = [], onScroll }) {
   // Flips the data-theme attribute on <html> so index.css variables swap.
   function handleThemeToggle() {
     const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    if (next === "light") {
-      delete root.dataset.theme;
-    } else {
-      root.dataset.theme = next;
-    }
+
+  root.dataset.theme =
+    root.dataset.theme === "dark" ? "light" : "dark";
   }
 
   const homeHref = isAuthenticated

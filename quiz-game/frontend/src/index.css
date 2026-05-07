@@ -15,9 +15,11 @@
   --font-body: 'DM Sans', 'Plus Jakarta Sans', sans-serif;        /* Used for p, texts, labels */
   --cta-text:#060C18;                               /* Used for text inside buttons */
   --danger: #ef4444;
+
+  --nav-height: 68px;
 }
 
-{ 
+[data-theme="light"]{ 
   --bg:#F0F8FF;
   --surface:#FFFFFF;
   --raised:#E0F2FE;
