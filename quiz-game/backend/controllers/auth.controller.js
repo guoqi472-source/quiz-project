@@ -60,6 +60,9 @@ const loginWithRole = async (req, res, expectedRole) => {
   if (!email || !password) {
     return sendError(res, 400, 'email and password are required');
   }
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return sendError(res, 400, 'email and password must be strings');
+  }
 
   const user = await User.findOne({ email });
   if (!user) return sendError(res, 401, 'invalid credentials');
