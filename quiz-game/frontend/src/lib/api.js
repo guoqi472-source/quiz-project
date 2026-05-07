@@ -97,3 +97,61 @@ export function getAllUsers() {
   });
 }
 
+export function getQuizQuestions(categoryId) {
+  const token = getToken();
+
+  return apiRequest(`/quiz/category/${categoryId}`, {
+    method: 'GET',
+    token,
+  });
+}
+
+export function submitQuizAttempt({ categoryId, answers }) {
+  const token = getToken();
+
+  return apiRequest('/quiz/submit', {
+    method: 'POST',
+    token,
+    body: { categoryId, answers },
+  });
+}
+
+export function createCategory(data) {
+  const token = getToken();
+
+  return apiRequest('/categories', {
+    method: 'POST',
+    token,
+    body: data,
+  });
+}
+
+export function updateCategory(id, data) {
+  const token = getToken();
+
+  return apiRequest(`/categories/${id}`, {
+    method: 'PUT',
+    token,
+    body: data,
+  });
+}
+
+export function deleteCategory(id) {
+  const token = getToken();
+
+  return apiRequest(`/categories/${id}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export function deleteQuestion(id) {
+  const token = getToken();
+
+  return apiRequest(`/questions/${id}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+

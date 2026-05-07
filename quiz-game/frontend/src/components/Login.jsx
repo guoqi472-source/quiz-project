@@ -34,7 +34,7 @@ export default function Login() {
 
     try {
       const user = await login(values)
-      const fallbackPath = user.role === 'admin' ? '/admin' : '/play'
+      const fallbackPath = user.role === 'admin' ? '/admin' : '/user'
       const destination = location.state?.from || fallbackPath
 
       navigate(destination, { replace: true })

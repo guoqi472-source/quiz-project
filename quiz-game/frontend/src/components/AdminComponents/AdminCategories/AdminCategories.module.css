@@ -2,36 +2,43 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1.5rem;
+  margin: 0 auto;
 }
 
 .createCategory {
   display: flex;
-	padding-right: 2rem;
   gap: 0.5rem;
   width: 100%;
 }
 
-.createCategory > .input {
+.createCategory > input {
   flex: 1;
 	min-width: 0;
 	padding: 1rem 1.5rem;
 	border-radius: 1rem;
 	font-size: large;
 
-  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--t1);
+  border: none;
 }
 
-.createCategory > .input:focus {
+.createCategory > input::placeholder {
+  color: var(--t2);
+}
+
+.createCategory > input:focus {
+  outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+  transform: translateY(-1px);
 }
 
 .createCategory > button {
-  padding: 1rem 3rem;
+  padding: 0.9rem 1.5rem;
 	font-size: large;
-	border-radius: 1.5rem;
+	border-radius: 1rem;
   border: none;
 
 	background: var(--accent);
@@ -46,38 +53,148 @@
 }
 
 .categoryList {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1rem;
   align-content: start;
 }
 
 .categoryList > .card {
-  aspect-ratio: 1 / 1;
-
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
 
-  padding: 10px;
-
-  font-size: larger;
-  font-weight: bolder;
-  color: var(--t1);
-
-  transition: 0.2s;
-
-  cursor: pointer;
-  text-align: center;
-
+  background: var(--surface);
 }
 
 .card:hover {
-  background: var(--raised);
-  transform: translateY(-2px);
-  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  background-color: var(--border);
 }
+
+.card > :first-child {
+  font-size: 1rem;
+  font-weight: bolder;
+  color: var(--t1);
+  word-break: break-word;
+
+}
+
+.card > span {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card > span > button {
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.card > span > button:first-child:hover {
+  background-color: var(--accent);
+  color: white;
+  
+}
+
+.card button:first-child {
+  transform: translateY(-1px);
+  background-color: white;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+}
+
+.card button:last-child:hover {
+  background: rgb(255, 0, 0);
+  color: white;
+}
+
+.card button:last-child {
+  background: white;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.card input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+}
+
+.card input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+
+@media (max-width: 600px) {
+  .createCategory {
+    flex-direction: column;
+  }
+
+  .categoryList {
+    grid-template-columns: 1fr;
+  }
+  .categoryList > .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-top: 3rem; 
+    padding-bottom: 3rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .categoryList > .card > input {
+    flex: 1;
+    width: 100%;
+  }
+  .card > span {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .card > span > button {
+    flex: 1;
+    padding: 0.7rem 0.9rem;
+  }
+
+
+  .card > span > button:first-child {
+    background-color: var(--accent);
+    color: white;
+    
+  }
+
+  .card button:first-child:hover {
+    transform: translateY(-1px);
+    background-color: white;
+    color: var(--accent);
+    border: 1px solid var(--accent-dim);
+  }
+
+  .card button:last-child {
+    background: rgb(255, 0, 0);
+    color: white;
+  }
+
+  .card button:last-child:hover {
+    background: white;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+  }
+
+}
+

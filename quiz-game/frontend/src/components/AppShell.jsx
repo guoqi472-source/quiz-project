@@ -2,8 +2,8 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 
 const navItems = [
-  { to: '/', label: 'Home', authOnly: false },
-  { to: '/play', label: 'Play Quiz', authOnly: true },
+  { to: '/', label: 'Home', publicOnly: true },
+  { to: '/user', label: 'My Quiz', authOnly: true, role: 'user' },
   { to: '/admin', label: 'Admin', authOnly: true, role: 'admin' },
 ]
 
@@ -38,8 +38,9 @@ export default function AppShell({
 
           <nav className="site-nav">
             {navItems.map((item) => {
+              if (item.publicOnly && isAuthenticated) return null
               if (item.authOnly && !isAuthenticated) return null
-              if (item.role === 'admin' && !isAdmin) return null
+              if (item.role && item.role !== user?.role) return null
 
               return (
                 <NavLink
