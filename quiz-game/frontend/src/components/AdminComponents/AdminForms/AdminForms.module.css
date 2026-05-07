@@ -1,0 +1,248 @@
+.container {
+  color: var(--t1);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.container hr {
+  border: none;
+  border-top: 2px solid var(--border);
+}
+
+.formHeader {
+  padding-right: 2.5rem;
+  padding-bottom: 1rem;
+}
+
+.formHeader > h1 {
+  font-size: xx-large;
+  font-weight: bold;
+  color: var(--t1);
+}
+
+.formHeader > p {
+  font-size: medium;
+  color: var(--t2);
+}
+
+
+.formBody {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  gap: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+
+.formBody input[type="text"],
+.formBody textarea,
+.formBody select {
+  color: var(--t1);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  padding: 0.7rem 1rem;
+  width: 100%;
+  outline: none;
+  margin-top: 0.5rem;
+}
+
+.field input::placeholder, 
+.field select::placeholder {
+  color: var(--t3);
+}
+.formBody input[type="text"]:focus,
+.formBody textarea:focus,
+.formBody select:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.formBody textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-width: 100px;
+}
+
+.formBody select {
+  appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+
+.table {
+  width: 100%;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+}
+
+.table thead tr {
+  background: var(--raised);
+}
+
+.table th {
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-size: small;
+  font-weight: bolder;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+  color: var(--t2);
+  border-bottom: 2px solid var(--border);
+}
+
+.table td {
+  padding: 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--accent);
+  text-align: center;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+.table tbody td:last-child {
+  border-right: none;
+  width: 100px;
+  text-align: center;
+}
+.table tbody td:first-child {
+  width: 100px;
+  text-align: center;
+}
+.table tbody td:last-child > div {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+.table td input[type="textarea"] {
+  background: var(--raised);
+  border-radius: 0.5rem;
+}
+
+.table tbody tr:hover {
+  background: rgba(var(--accent-rgb), 0.04);
+}
+ 
+.formBody label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+
+  letter-spacing: 3px;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 1rem 1rem;
+
+  background: var(--raised);
+  
+  cursor: pointer;
+
+}
+
+.formBody label:has(input[type="checkbox"]):hover {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+}
+
+.formBody input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 1.15rem;
+  height: 1.15rem; 
+  
+  background: var(--surface);
+  border: 2px solid var(--border);
+
+  border-radius: 0.3rem;
+
+  display: grid;
+  place-content: center;
+}
+
+.formBody input[type="checkbox"]:checked::after {
+  color: white;
+  content: "✓";
+  transform: scale(1);
+}
+
+.formBody input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+
+
+
+.error {
+    color: var(--danger);
+}
+
+.formFooter {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: flex-end;
+  padding-top: 2rem;
+  background-color: var(--surface);
+}
+
+.formFooter button {
+  font-size: large;
+  font-weight: bolder;
+
+  color: var(--cta-text);
+  background: var(--accent);
+
+  border: none;
+  border-radius: 10px;
+
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+}
+
+.formFooter button:hover {
+  background: var(--accent-dim);
+  transform: translateY(-1px);
+}
+.formFooter button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formFooter button[type="button"] {
+  color: var(--t2);
+  background: transparent;
+  border: 2px solid var(--border);
+}
+
+.formFooter button[type="button"]:hover {
+  background: var(--raised);
+  color: var(--t1);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0;
+  }
+  .formHeader {
+    padding-top: 1rem;
+    padding-right: 0;
+  }
+}

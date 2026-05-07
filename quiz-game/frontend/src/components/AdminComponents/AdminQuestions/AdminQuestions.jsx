@@ -1,10 +1,10 @@
 import styles from "./AdminQuestions.module.css"
 import { useEffect, useState } from "react";
-import { getAdminQuestions, deleteQuestion } from "../../../lib/api";
+import { getAdminQuestions, deleteQuestion, updateQuestion } from "../../../lib/api";
 import { displayToast } from "../../Toast/displayToast.jsx";
 import Modal from "../../Modal/Modal.jsx";
 import AdminForms from "../AdminForms/AdminForms.jsx";
-
+import Checkbox from "../../ToggleInput/Checkbox.jsx";
 
 function AdminQuestions() {
   const [data, setData] = useState(null);
@@ -17,7 +17,7 @@ function AdminQuestions() {
 
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this category?"
+      "Are you sure you want to delete this question?"
     );
 
     if (!confirmed) return;
@@ -34,22 +34,51 @@ function AdminQuestions() {
     }
   };
 
-  useEffect( () => {
-    async function fetchQuestionsInfo() {
-      try {
-        setLoading(true);
+  const fetchQuestionsInfo = async () => {
+    try {
+      setLoading(true);
 
-        const questions = await getAdminQuestions();
-        
-        setData(questions);
-      } catch (error) {
-        setError(error.message);
+      const questions = await getAdminQuestions();
+
+      setData(questions);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const loadQuestions = async () => {
+      setLoading(true);
+
+      try {
+        await fetchQuestionsInfo();
       } finally {
         setLoading(false);
       }
-    }
-    fetchQuestionsInfo();
+    };
+
+    loadQuestions();
   }, []);
+
+  const handleToggleActive = async (question) => {
+    try {
+      const updated = await updateQuestion(question._id, {
+        isActive: !question.isActive,
+      });
+
+      setData((prev) =>
+        prev.map((each_question) =>
+          each_question._id === question._id ? { ...each_question, isActive: updated.isActive } : each_question
+        )
+      );
+
+      displayToast("success", "Status updated successfully");
+    } catch (error) {
+      displayToast("error", error.message);
+    }
+  };
 
   const questions = data ?? [];
   
@@ -111,10 +140,7 @@ function AdminQuestions() {
                 <button onClick={() => handleDelete(question._id)}>Delete</button>
               </div>
 
-              <label className={styles.switch}>
-                <input type="checkbox" defaultChecked={question.isActive} />
-                <span></span>
-              </label>
+              < Checkbox defaultChecked={question.isActive} onChange={() => handleToggleActive(question)}/>
             </div>
 
           </div>
@@ -130,7 +156,16 @@ function AdminQuestions() {
         }}
       >
        
-        <AdminForms mode={modalType} data={selectedQuestion}/>
+        <AdminForms 
+          mode={modalType} 
+          data={selectedQuestion} 
+          onClose={() => {
+            setIsModalOpen(false);
+            setModalType(null);
+            setSelectedQuestion(null);
+          }}
+          onSuccess={fetchQuestionsInfo}l
+        />
        
       </Modal>
     </section>
