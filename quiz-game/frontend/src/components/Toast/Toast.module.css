@@ -1,0 +1,73 @@
+.container {
+  width: 100%;
+  max-width: 20rem;
+  max-height: 80vh;
+
+  color: white;
+  
+  border-radius: 0.5rem;
+
+  cursor: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.25rem 1.5rem;
+  overflow: auto;
+}
+
+.container > p {
+  width: 90%;
+  overflow-wrap: break-word;
+  overflow: auto;
+}
+
+.container > button {
+  color: white;
+  font-size: xx-large;
+  font-weight: bolder;
+  
+  cursor: pointer;
+
+  background-color: transparent;
+
+  border: none;
+}
+
+.success {
+  background-color: #16a34a;
+} 
+.error {
+  background-color: #dc2626;
+}
+
+.enter {
+  animation: enter 0.2s ease-out;
+}
+
+.leave {
+  animation: leave 0.2s ease-in forwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px) scale(0);
+  }
+}

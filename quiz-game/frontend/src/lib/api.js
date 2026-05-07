@@ -88,16 +88,6 @@ export function getAllCategories() {
 
 }
 
-export function createCategory(categoryName) {
-  const token = getToken();
-
-  return apiRequest('/categories', {
-    method: 'POST',
-    token,
-    body: { categoryName },
-  });
-}
-
 export function getAllUsers() {
   const token = getToken();
 
@@ -125,4 +115,43 @@ export function submitQuizAttempt({ categoryId, answers }) {
     body: { categoryId, answers },
   });
 }
+
+export function createCategory(data) {
+  const token = getToken();
+
+  return apiRequest('/categories', {
+    method: 'POST',
+    token,
+    body: data,
+  });
+}
+
+export function updateCategory(id, data) {
+  const token = getToken();
+
+  return apiRequest(`/categories/${id}`, {
+    method: 'PUT',
+    token,
+    body: data,
+  });
+}
+
+export function deleteCategory(id) {
+  const token = getToken();
+
+  return apiRequest(`/categories/${id}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export function deleteQuestion(id) {
+  const token = getToken();
+
+  return apiRequest(`/questions/${id}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
 
