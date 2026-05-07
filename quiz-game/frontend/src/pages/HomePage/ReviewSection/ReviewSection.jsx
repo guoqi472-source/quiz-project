@@ -10,18 +10,18 @@ function ReviewSection() {
 			<div className={styles.reviewList}>
 				<div className={styles.card}>
 					<span>★★★★★</span>
-					<p>"I am thoroughly impressed with the quality of this product. It arrived earlier than expected and feels very durable. The design is sleek and it works exactly as described. I’ll definitely be ordering from here again!"</p>
-					<h3>User 1</h3>
+					<p>"Honestly the most fun I've had on a quiz site in years. The timer keeps me on my toes and the categories are far more varied than I expected. Perfect for a quick coffee-break round."</p>
+					<h3>Priya N.</h3>
 				</div>
 				<div className={styles.card}>
 					<span>★★★★★</span>
-					<p>"I am thoroughly impressed with the quality of this product. It arrived earlier than expected and feels very durable. The design is sleek and it works exactly as described. I’ll definitely be ordering from here again!"</p>
-					<h3>User 13</h3>
+					<p>"My flatmates and I run trivia night with this every Friday. Randomisation means nobody can game it by remembering a previous run, and the leaderboard keeps the bragging rights honest."</p>
+					<h3>Marcus T.</h3>
 				</div>
 				<div className={styles.card}>
 					<span>★★★★★</span>
-					<p>"I am thoroughly impressed with the quality of this product. It arrived earlier than expected and feels very durable. The design is sleek and it works exactly as described. I’ll definitely be ordering from here again!"</p>
-					<h3>User 11</h3>
+					<p>"The live leaderboard hooked me from day one. Climbed from rank two-hundred-something to the top fifty in two weeks just from playing during commutes. Great category mix."</p>
+					<h3>Lina O.</h3>
 				</div>
 			</div>
 		</section>
