@@ -83,11 +83,25 @@ function Navbar({ links = [], onScroll }) {
             </>
           ) : (
             <>
+              {/* Original order preserved below as comments. The new order
+                  puts Sign up first (primary action), then Log in, then a
+                  direct link to the admin login portal. */}
+              {/*
               <Link className={styles.ghostButton} to="/login">
                 Log in
               </Link>
               <Link className={styles.primaryButton} to="/register">
                 Sign up
+              </Link>
+              */}
+              <Link className={styles.primaryButton} to="/register">
+                Sign up
+              </Link>
+              <Link className={styles.ghostButton} to="/login">
+                Log in
+              </Link>
+              <Link className={styles.ghostButton} to="/admin/login">
+                Admin
               </Link>
             </>
           )}
