@@ -32,7 +32,12 @@ const corsOptions = isProduction
   : { origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/] };
 
 app.use(cors(corsOptions));
-app.use(express.json());
+// Cap JSON bodies at 10kb. The largest legitimate auth payload is the
+// register form (four short string fields), well under 1kb in practice;
+// 10kb leaves comfortable headroom for any other endpoint while
+// shutting down giant-payload DoS at the parser. Bodies above the cap
+// surface as a 413 via the global error middleware.
+app.use(express.json({ limit: '10kb' }));
 
 app.use('/api/auth', authRoutes);
 

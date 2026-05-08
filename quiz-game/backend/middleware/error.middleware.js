@@ -16,6 +16,14 @@ exports.errorHandler = (err, req, res, next) => {
     return sendError(res, 400, 'invalid JSON body');
   }
 
+  // express.json({ limit: ... }) raises a payload-too-large error with
+  // type === 'entity.too.large' when the request body exceeds the cap.
+  // Surface that as a clean 413 in the project envelope rather than
+  // letting it fall through to the generic 500 path.
+  if (err && err.type === 'entity.too.large') {
+    return sendError(res, 413, 'request body is too large');
+  }
+
   // Any other unhandled error: log server-side, respond generically.
   // We do not echo err.message back to clients to avoid leaking internals.
   console.error('[unhandled]', err);

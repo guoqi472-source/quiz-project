@@ -21,6 +21,21 @@ const loginLimiter = rateLimit({
   message: { success: false, error: 'too many login attempts, try again later' },
 });
 
+// Soft cap on admin-creation traffic from a single IP. Admins are trusted
+// but the endpoint creates privileged accounts, so a generous per-hour
+// ceiling keeps a compromised or runaway session from minting unlimited
+// admins. Threshold is well above any realistic legitimate use.
+const adminRegisterLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: 'too many admin registration attempts, try again later',
+  },
+});
+
 // Whether admin registration via the API is enabled.
 // Default behaviour: enabled in development, disabled in production.
 // Override explicitly with ENABLE_ADMIN_REGISTRATION=true|false.
@@ -48,6 +63,7 @@ router.post('/login', loginLimiter, login);
 router.post('/admin/login', loginLimiter, loginAdmin);
 router.post(
   '/admin/register',
+  adminRegisterLimiter,
   requireAdminRegistrationEnabled,
   requireAuth,
   requireAdmin,

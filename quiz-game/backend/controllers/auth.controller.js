@@ -27,7 +27,9 @@ const validateRegistrationInput = ({ username, email, password }) => {
   return null;
 };
 
-const createUserWithRole = async (req, res, role) => {
+const createUserWithRole = async (req, res, role, options = {}) => {
+  const { issueToken = true } = options;
+
   const { username: rawUsername, email: rawEmail, password } = req.body;
   const validationError = validateRegistrationInput({
     username: rawUsername,
@@ -50,9 +52,30 @@ const createUserWithRole = async (req, res, role) => {
   const existing = await User.findOne({ $or: [{ email }, { username }] });
   if (existing) return sendError(res, 409, 'username or email already in use');
 
-  const user = await User.create({ username, email, password, role });
-  const token = signToken(user);
-  return sendSuccess(res, { token, user: user.toSafeJSON() }, 201);
+  // Wrap the create() so a duplicate-key race (two near-simultaneous
+  // creations slipping past the findOne pre-check) surfaces as the same
+  // 409 the pre-check returns, rather than bubbling out as a generic 500.
+  let user;
+  try {
+    user = await User.create({ username, email, password, role });
+  } catch (err) {
+    if (err && err.code === 11000) {
+      return sendError(res, 409, 'username or email already in use');
+    }
+    throw err;
+  }
+
+  // Default behaviour issues a fresh token for the freshly-created user
+  // (so /register can sign the new user in immediately). The admin-create
+  // path opts out via { issueToken: false } because the *creating* admin
+  // already has a session and the new admin will sign in separately, so
+  // echoing the token only widens the surface for shoulder-surfing or
+  // network-log capture.
+  const responseData = { user: user.toSafeJSON() };
+  if (issueToken) {
+    responseData.token = signToken(user);
+  }
+  return sendSuccess(res, responseData, 201);
 };
 
 exports.register = async (req, res) => {
@@ -66,7 +89,7 @@ exports.register = async (req, res) => {
 
 exports.registerAdmin = async (req, res) => {
   try {
-    return await createUserWithRole(req, res, 'admin');
+    return await createUserWithRole(req, res, 'admin', { issueToken: false });
   } catch (err) {
     console.error(err);
     return sendError(res, 500, 'server error');
