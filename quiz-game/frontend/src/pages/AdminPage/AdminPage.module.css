@@ -3,7 +3,6 @@
 .pageContent {
 	display: flex;
   flex: 1;
-	border: 1px solid red;
 }
 
 .pageContent > :first-child {
