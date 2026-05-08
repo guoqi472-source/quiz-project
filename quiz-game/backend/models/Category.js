@@ -1,6 +1,7 @@
 // backend/models/Category.js
 
 const mongoose = require('mongoose');
+const Question = require('./Question');
 
 /**
  * Category Schema
@@ -15,7 +16,11 @@ const categorySchema = new mongoose.Schema(
       trim: true,
       minlength: 1,
       maxlength: 30
-    }
+    },
+    isDefault: {
+      type: Boolean,
+      default: false
+    },
   }, { timestamps: true }
 )
 
@@ -84,6 +89,17 @@ categorySchema.statics.updateCategoryName = async function (id, data) {
  * @throws  {Error}             If the category is  not found
  */
 categorySchema.statics.deleteCategory = async function (id) {
+
+  const category = await this.findById(id);
+
+  if (!category) { throw new Error("Failed to delete: category not found."); }
+  if (category.isDefault) { throw new Error("Failed to delete: default category cannot be deleted."); }
+
+  const generalCategory = await this.findOne({ isDefault: true });
+  if (!generalCategory) { throw new Error("Database setup failure: default category missing."); }
+
+  await Question.updateMany( { category: id }, { category: generalCategory._id } );
+
   const deletedCategory = await this.findByIdAndDelete(id);
   
   if (!deletedCategory) { throw new Error("Failed to delete: category not found."); }
