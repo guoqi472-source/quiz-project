@@ -10,7 +10,7 @@
 }
 
 .inner {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 0.65rem 1.25rem;
   min-height: var(--nav-height);

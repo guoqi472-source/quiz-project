@@ -41,7 +41,13 @@ function Navbar({ links = [], onScroll }) {
                 <button
                   type="button"
                   className={styles.sectionLink}
-                  onClick={() => onScroll?.(link.id)}
+                  onClick={() => {
+                    if (link.path) {
+                      navigate(link.path);
+                    } else {
+                      onScroll?.(link.id);
+                    }
+                  }}
                 >
                   {link.label}
                 </button>
