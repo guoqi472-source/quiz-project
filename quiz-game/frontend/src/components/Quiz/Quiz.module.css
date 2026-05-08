@@ -97,12 +97,21 @@
 }
 
 .categoryButton {
-  padding: 0.85rem 1rem;
+  /* Original values preserved as comments per the team norm for
+     teammate-authored files; the new values enlarge the button label
+     and centre it inside the pill for better legibility:
+       padding: 0.85rem 1rem;
+       text-align: left;
+  */
+  padding: 1.25rem 1rem;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--raised);
   color: var(--t1);
-  text-align: left;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   transition: border-color 120ms ease, transform 120ms ease,
     box-shadow 120ms ease;
 }
