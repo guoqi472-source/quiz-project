@@ -134,7 +134,8 @@ exports.submitQuizAttempt = async (req, res) => {
       };
     });
 
-    const attempt = await Score.create({
+    // Create Score record
+    const scoreRecord = await Score.create({
       user: req.user._id,
       category: categoryId,
       totalQuestions: answers.length,
@@ -145,7 +146,7 @@ exports.submitQuizAttempt = async (req, res) => {
     return sendSuccess(
       res,
       {
-        attemptId: attempt._id,
+        attemptId: scoreRecord._id,
         score,
         totalQuestions: answers.length,
       },

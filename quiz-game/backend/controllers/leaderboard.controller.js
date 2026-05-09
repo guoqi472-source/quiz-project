@@ -5,7 +5,7 @@ const { sendSuccess, sendError } = require('../utils/response');
 const mongoose = require('mongoose');
 
 /**
- * 邮箱脱敏函数
+ * Email masking helper
  * alice@example.com → a****@example.com
  */
 const maskEmail = (email) => {
@@ -26,11 +26,11 @@ const getCategories = async (req, res) => {
 };
 
 /**
- * 获取总分排行榜（所有分类的最高分加总）
+ * Get the overall leaderboard by summing each user's best score per category.
  */
 const getOverallLeaderboard = async (req, res) => {
     try {
-        // 每个用户在每个分类中取最高分，然后加总
+        // Take each user's best score per category, then sum those scores.
         const leaderboard = await Score.aggregate([
             {
                 $sort: { category: 1, score: -1 }
@@ -41,7 +41,7 @@ const getOverallLeaderboard = async (req, res) => {
                         user: '$user',
                         category: '$category'
                     },
-                    maxScore: { $first: '$score' }  // 只取最高分
+                    maxScore: { $first: '$score' }  // Keep only the best score.
                 }
             },
             {
@@ -73,7 +73,7 @@ const getOverallLeaderboard = async (req, res) => {
             }
         ]);
 
-        // 脱敏邮箱
+        // Mask email addresses before returning leaderboard data.
         const maskedLeaderboard = leaderboard.map(entry => ({
             ...entry,
             email: maskEmail(entry.email)
@@ -86,19 +86,19 @@ const getOverallLeaderboard = async (req, res) => {
 };
 
 /**
- * 获取某个分类的排行榜（只显示每个用户在该分类的最高分）
+ * Get a category leaderboard showing each user's best score in that category.
  */
 const getLeaderboardByCategory = async (req, res) => {
     try {
         const { categoryId } = req.params;
-        console.log(`[DEBUG] Category ${categoryId} leaderboard:` );
+
         // Validate category exists
         const category = await Category.findById(categoryId);
         if (!category) {
             return sendError(res, 404, 'Category not found');
         }
 
-        // 获取该分类中每个用户的最高分
+        // Get each user's best score in this category.
         const leaderboard = await Score.aggregate([
             { $match: { category: new mongoose.Types.ObjectId(categoryId) } },
             { $sort: { user: 1, score: -1 } },
@@ -131,7 +131,7 @@ const getLeaderboardByCategory = async (req, res) => {
             }
         ]);
 
-        // 脱敏邮箱
+        // Mask email addresses before returning leaderboard data.
         const maskedLeaderboard = leaderboard.map(entry => ({
             ...entry,
             email: maskEmail(entry.email)
