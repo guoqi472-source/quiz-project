@@ -40,13 +40,14 @@
   flex-direction: column;
   text-transform: uppercase;
   color: var(--t2);
+  font-weight: bolder;
 }
 
 .formBody input[type="text"],
 .formBody textarea,
 .formBody select {
   color: var(--t1);
-  background: var(--raised);
+  background-color: rgba(var(--accent-rgb), 0.25);
   border: 1px solid var(--border);
   border-radius: 0.3rem;
   padding: 0.7rem 1rem;
@@ -82,7 +83,10 @@
   cursor: pointer;
 }
 
-
+.tableWrapper {
+  overflow-x: auto;
+  width: 100%;
+}
 .table {
   width: 100%;
   margin-top: 1rem;
@@ -244,5 +248,9 @@
   .formHeader {
     padding-top: 1rem;
     padding-right: 0;
+  }
+  .table {
+   overflow-x: auto;
+  width: 100%;
   }
 }

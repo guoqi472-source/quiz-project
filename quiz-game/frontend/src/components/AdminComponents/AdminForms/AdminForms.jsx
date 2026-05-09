@@ -53,7 +53,7 @@ function AnswerOptionFields({ register, error }) {
   return(
     <label className={styles.field}>
       Answer Options
-
+      <div className={styles.tableWrapper}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -92,6 +92,7 @@ function AnswerOptionFields({ register, error }) {
           })}
         </tbody>
       </table>
+      </div>
 
       
       {error.answerOptions?.map((err, index) =>

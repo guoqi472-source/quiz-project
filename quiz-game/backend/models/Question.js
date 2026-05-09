@@ -66,13 +66,13 @@ const questionSchema = new mongoose.Schema(
  * @throws  {Error}                         If the param fields are missing
  */
 questionSchema.statics.createQuestion = async function (data) {
-  const { categoryID, questionText, answerOptions, correctAnswer } = data;
+  const { categoryID, questionText, answerOptions, correctAnswer, isActive } = data;
 
   return this.create( {
     category: categoryID, 
     questionText: questionText, 
     answerOptions: answerOptions, 
-    correctAnswer: correctAnswer 
+    correctAnswer: correctAnswer, 
   });
 }
 
@@ -155,5 +155,61 @@ questionSchema.statics.deleteQuestion = async function (id) {
   }
   return deletedQuestion;
 };
+
+/**
+ * Static Method: bulkImportQuestions
+ * Purpose: Creates all and questions that are in parameter.
+ *          Creates any new categories that are linked with the questions. 
+ * 
+ * @param   {Object[]} questionsData         All the questions
+ * @returns {Promise<Object>}                All the created question document
+ * @throws  {Error}                          If the question or category creation fails
+ */
+questionSchema.statics.bulkImportQuestions = async function (bulkQuestions) {
+  
+  const Category = mongoose.model("Category");
+
+  if (!Array.isArray(bulkQuestions) || bulkQuestions.length === 0) {
+    throw new Error("Failure: Bulk import requires a non-empty array of questions.");
+  }
+
+  const categoryMap = new Map();
+
+  for (const question of bulkQuestions) {
+   
+    if (!question.categoryName) {
+      throw new Error("Failure: Each question must include a categoryName.");
+    }
+
+    const name = question.categoryName.trim();
+
+    if (!categoryMap.has(name)) {
+      let category = await Category.findByCategoryName(name);
+
+      if (!category) {
+        category = await Category.createCategory({ categoryName: name });
+      }
+
+      categoryMap.set(name, category);
+    }
+  }
+    
+  const normalisedBulkQuestions = bulkQuestions.map((question) => {
+    const category = categoryMap.get(question.categoryName.trim());
+
+    return {
+      category: category._id,
+      questionText: question.questionText,
+      answerOptions: question.answerOptions,
+      correctAnswer: question.correctAnswer,
+      isActive: question.isActive ?? true,
+    };
+  });
+
+  const questionsCreated = await this.insertMany(normalisedBulkQuestions);
+  
+  return questionsCreated;
+
+}
 
 module.exports = mongoose.model('Question', questionSchema);

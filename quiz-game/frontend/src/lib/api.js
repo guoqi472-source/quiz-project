@@ -213,4 +213,12 @@ export function getAttemptStats(categoryId = null) {
   });
 }
 
+export function createBulkQuestions(data) {
+  const token = getToken();
 
+  return apiRequest(`/questions/bulk-import`, {
+    method: 'POST',
+    token,
+    body: data,
+  });
+}

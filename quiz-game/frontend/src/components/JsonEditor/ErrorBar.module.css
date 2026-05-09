@@ -1,0 +1,40 @@
+.errorBar {
+	border-left: 2px solid var(--border);
+  border-right: 2px solid var(--border);
+  max-height: 30vh;
+  overflow: auto;
+  color: var(--t1)
+}
+
+.errorBar > .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bolder;
+  background-color:  var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1rem;
+  color: var(--t2);
+}
+
+.meta {
+  display: flex;
+  gap: 1.2rem;
+  color: var(--t2);
+}
+
+.list > * {
+  background-color: var(--surface);
+  list-style: none;
+  padding: 0.9rem 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  border-bottom: 1px solid rgba(var(--danger-rgb), 0.2);
+  border-left: 4px solid var(--danger);
+}
+
+
+

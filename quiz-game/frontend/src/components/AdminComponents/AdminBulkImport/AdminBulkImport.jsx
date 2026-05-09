@@ -1,8 +1,16 @@
+import JsonEditor from "../../JsonEditor/JsonEditor"
 import styles from "./AdminBulkImport.module.css"
 
 function AdminBulkImport() {
+
   return (
-    <section className={styles.container}>Admin Bulk Import Content</section>
+    <section className={styles.container}>
+
+      <div className={styles.editor}>
+        <JsonEditor />
+      </div>
+      
+    </section>
   )
 }
 
