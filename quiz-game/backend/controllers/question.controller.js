@@ -100,10 +100,29 @@ const deleteQuestion = async (req, res) => {
   }
 };
 
+/**
+ * Bulk Import Questions
+ * @access Private (Admin)
+ * @route POST /api/questions/bulk-import
+ */
+const bulkImportQuestions = async (req, res) => {
+  try {
+    const bulkQuestions = req.body;
+    
+
+    const questions = await Question.bulkImportQuestions(bulkQuestions);
+
+    return res.status(200).json({ success: true, data: questions }); 
+  } catch (error) {
+    return res.status(500).json({ success: false, error: error.message }); 
+  }
+};
+
 module.exports = {
   createQuestion,
   getAllQuestions,
   getQuestionsByCategory,
   updateQuestion,
-  deleteQuestion
+  deleteQuestion,
+  bulkImportQuestions
 };

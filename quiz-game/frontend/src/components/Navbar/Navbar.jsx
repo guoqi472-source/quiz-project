@@ -1,10 +1,17 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
 import { useAuth } from "../../context/useAuth";
 
 function Navbar({ links = [], onScroll }) {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  function isActiveLink(link) {
+    const currentPath = location.pathname;
+    const linkPath = link.path?.split("#")[0]
+    return linkPath === currentPath;
+  }
 
   function handleLogout() {
     logout();
@@ -40,7 +47,10 @@ function Navbar({ links = [], onScroll }) {
               <li key={link.id}>
                 <button
                   type="button"
-                  className={styles.sectionLink}
+                  className={`
+                    ${styles.sectionLink} 
+                    ${ isActiveLink(link) ? styles.active : "" }
+                  `}
                   onClick={() => {
                     if (link.path) {
                       navigate(link.path);

@@ -91,39 +91,37 @@
 }
 
 .card > span > button {
-  border: none;
   padding: 0.5rem 0.9rem;
   border-radius: 0.75rem;
 
   font-size: 0.9rem;
+  font-weight: bold;
   cursor: pointer;
 
   transition: 0.2s ease;
 }
 
-.card > span > button:first-child:hover {
-  background-color: var(--accent);
+.firstButton {
+  background: var(--accent);
   color: white;
-  
+  border: 1px solid var(--accent);
 }
-
-.card button:first-child {
+.firstButton:hover {
+  background: var(--accent-dim);
   transform: translateY(-1px);
-  background-color: white;
-  color: var(--accent);
-  border: 1px solid var(--accent-dim);
 }
-
-.card button:last-child:hover {
-  background: rgb(255, 0, 0);
-  color: white;
-}
-
-.card button:last-child {
-  background: white;
+.dangerButton {
+  background-color: transparent;
   color: var(--danger);
   border: 1px solid var(--danger);
 }
+.dangerButton:hover {
+  color: white;
+  background: var(--danger);
+  transform: translateY(-1px);
+}
+
+
 
 .card input {
   width: 100%;

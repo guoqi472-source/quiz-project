@@ -51,13 +51,31 @@ categorySchema.statics.createCategory = async function (data) {
 categorySchema.statics.getAllCategories = async function () { return this.find(); };
 
 /**
+ * Static Method: findByCategoryName
+ * Purpose: Fetches all categories from the database that matches parameter.
+ * 
+ * @param    {string} data.categoryName  The category name to search of
+ * @returns  {Promise<Object[]>}         A category document if found else null
+ * @throws   {Error}                     If category name is empty or missing or the category is not found
+ */
+categorySchema.statics.findByCategoryName = async function (categoryName) {
+  const name = categoryName?.trim();
+
+  if (!name) {
+    throw new Error("Category name is required.");
+  }
+
+  return this.findOne({ categoryName: name });
+};
+
+/**
  * Static Method: updateCategoryName
  * Purpose: Updates the category name that matches the id in the database.
  * 
  * @param   {string} id                 The category id
  * @param   {Object} data               The new category data
  * @param   {string} data.categoryName  The new category name
- * @returns {Promise<Object>}         The category document updated
+ * @returns {Promise<Object>}           The category document updated
  * @throws  {Error}                     If category name is empty or missing or the category is not found
  */
 categorySchema.statics.updateCategoryName = async function (id, data) {

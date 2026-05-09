@@ -155,6 +155,7 @@ function AdminCategories() {
 
                   <span>
                     <button
+                      className={styles.firstButton}
                       onClick={() => {
                         setEditId(category._id);
                         setEditValue(category.categoryName);
@@ -163,7 +164,10 @@ function AdminCategories() {
                       Edit
                     </button>
 
-                    <button onClick={() => handleDelete(category._id)}>
+                    <button 
+                      className={styles.dangerButton}
+                      onClick={() => handleDelete(category._id)}
+                    >
                       Delete
                     </button>
                   </span>
@@ -175,11 +179,17 @@ function AdminCategories() {
                     onChange={(e) => setEditValue(e.target.value)}
                   />
                   <span>
-                    <button onClick={() => handleUpdate(category._id, category.categoryName)}>
+                    <button 
+                      onClick={() => handleUpdate(category._id, category.categoryName)}
+                      className={styles.firstButton}
+                    >
                       Save
                     </button>
 
-                    <button onClick={() => setEditId(null)}>
+                    <button 
+                      onClick={() => setEditId(null)}
+                      className={styles.dangerButton}
+                    >
                       Cancel
                     </button>
                   </span>
