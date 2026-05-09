@@ -1,6 +1,7 @@
 .container {
   height: 100%;
 	padding: 2rem;
+
 }
 
 .header {
@@ -69,6 +70,7 @@
 	justify-content: space-between;
 	align-items: flex-start;
   gap: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .cardTop span:first-child {
@@ -96,6 +98,7 @@
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
 	background: rgba(var(--accent-rgb), 0.1);
+  overflow-wrap: anywhere;
 }
 
 .cardBottom {
@@ -129,42 +132,6 @@
   opacity: 0.9;
 }
 
-
-
-
-.switch {
-  width: 50px;
-  background: red;
-  border-radius: 10px;
-
-  display: flex;
-  align-items: center;
-  padding: 4px;
-
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.switch input {
-  display: none;
-}
-
-.switch span {
-  width: 16px;
-  height: 16px;
-  background: white;
-  border-radius: 4px;
-
-  transition: 0.2s;
-}
-
-.switch input:checked + span {
-  transform: translateX(26px);
-}
-
-.switch:has(input:checked) {
-  background: green;
-}
 
 
 @media (max-width: 1000px) {

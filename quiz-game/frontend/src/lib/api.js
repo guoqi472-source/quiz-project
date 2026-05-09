@@ -145,6 +145,26 @@ export function deleteCategory(id) {
   });
 }
 
+export function createQuestion(data) {
+  const token = getToken();
+
+  return apiRequest(`/questions/`, {
+    method: 'POST',
+    token,
+    body: data,
+  });
+}
+
+export function updateQuestion(id, data) {
+  const token = getToken();
+
+  return apiRequest(`/questions/${id}`, {
+    method: 'PUT',
+    token,
+    body: data,
+  });
+}
+
 export function deleteQuestion(id) {
   const token = getToken();
 

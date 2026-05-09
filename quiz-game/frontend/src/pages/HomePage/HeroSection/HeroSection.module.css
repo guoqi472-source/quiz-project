@@ -1,5 +1,5 @@
 .heroSection {
-    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100vh);
 
     display: flex;
     flex-direction: column;

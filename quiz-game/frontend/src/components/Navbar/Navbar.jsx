@@ -1,38 +1,112 @@
-import style from "./Navbar.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import styles from "./Navbar.module.css";
 import { useAuth } from "../../context/useAuth";
 
-
 function Navbar({ links = [], onScroll }) {
+  const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const navigate = useNavigate();
 
-	const { isAuthenticated, user, logout } = useAuth();
+  function handleLogout() {
+    logout();
+    navigate("/", { replace: true });
+  }
+
+  // Theme toggle — placeholder hook for the upcoming dark/light toggle.
+  // Flips the data-theme attribute on <html> so index.css variables swap.
+  function handleThemeToggle() {
+    const root = document.documentElement;
+
+  root.dataset.theme =
+    root.dataset.theme === "dark" ? "light" : "dark";
+  }
+
+  const homeHref = isAuthenticated
+    ? isAdmin
+      ? "/admin"
+      : "/user"
+    : "/";
 
   return (
-    <nav className={style.nav}>
-      <span>App Name</span>
+    <nav className={styles.nav} aria-label="Primary">
+      <div className={styles.inner}>
+        <Link className={styles.brand} to={homeHref}>
+          <span className={styles.brandMark}>Q</span>
+          <span className={styles.brandText}>Quiz Game</span>
+        </Link>
 
-			<span>
-      {links.map((link) => (
-        <button key={link.id} onClick={() => onScroll(link.id)}>
-          {link.label}
-        </button>
-      ))}
-			</span>
+        {links.length > 0 && (
+          <ul className={styles.sectionLinks}>
+            {links.map((link) => (
+              <li key={link.id}>
+                <button
+                  type="button"
+                  className={styles.sectionLink}
+                  onClick={() => {
+                    if (link.path) {
+                      navigate(link.path);
+                    } else {
+                      onScroll?.(link.id);
+                    }
+                  }}
+                >
+                  {link.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
-			<span>
-      <button>Dark Light Toggle</button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.iconButton}
+            onClick={handleThemeToggle}
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
+            <span aria-hidden="true">◐</span>
+          </button>
 
-      {isAuthenticated ? (
-				<>
-					<span>Hi, {user.username}</span>
-					<button onClick={logout}>Logout</button>
-				</>
-			) : (
-				<Link to="/login">
-					<button>Sign-up/Login</button>
-				</Link>
-			)}
-			</span>
+          {isAuthenticated ? (
+            <>
+              <div className={styles.sessionPill}>
+                <span className={styles.sessionName}>{user?.username}</span>
+                <span className={styles.sessionRole}>{user?.role}</span>
+              </div>
+              <button
+                type="button"
+                className={styles.ghostButton}
+                onClick={handleLogout}
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              {/* Original order preserved below as comments. The new order
+                  puts Sign up first (primary action), then Log in, then a
+                  direct link to the admin login portal. */}
+              {/*
+              <Link className={styles.ghostButton} to="/login">
+                Log in
+              </Link>
+              <Link className={styles.primaryButton} to="/register">
+                Sign up
+              </Link>
+              */}
+              <Link className={styles.primaryButton} to="/register">
+                Sign up
+              </Link>
+              <Link className={styles.ghostButton} to="/login">
+                Log in
+              </Link>
+              <Link className={styles.ghostButton} to="/admin/login">
+                Admin
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
     </nav>
   );
 }

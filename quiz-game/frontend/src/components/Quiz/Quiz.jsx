@@ -250,8 +250,7 @@ export default function Quiz() {
           <div className={styles.panelHeader}>
             <h3>Select a category</h3>
             <p>
-              Each quiz includes 6-10 questions
-              from your chosen category.
+              Each quiz includes 10 random questions from your chosen category.
             </p>
           </div>
 
@@ -279,7 +278,20 @@ export default function Quiz() {
 
           {quizError && (
             <div className={`${styles.alert} ${styles.alertError}`}>
-              {quizError}
+              {/* Original: showed the raw backend error verbatim:
+                    {quizError}
+                  Preserved as a comment for reference. The new behaviour
+                  surfaces a generic "Currently Unavailable" message when
+                  the backend rejects a category for having too few
+                  active questions, so the player is not shown internal
+                  capacity reasons. Other errors continue to pass through
+                  unchanged. The matcher looks for "active questions"
+                  rather than a specific phrase like "not enough" or
+                  "need at least 10" so it survives small wording changes
+                  on the backend side. */}
+              {quizError.toLowerCase().includes('active questions')
+                ? 'Currently Unavailable'
+                : quizError}
             </div>
           )}
 

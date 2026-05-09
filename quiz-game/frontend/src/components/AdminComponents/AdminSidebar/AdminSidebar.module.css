@@ -10,7 +10,7 @@
 	position: sticky;
 	top: var(--nav-height);
 	height: 100vh;
-	z-index: 1000;
+	z-index: 999;
 
 }
 

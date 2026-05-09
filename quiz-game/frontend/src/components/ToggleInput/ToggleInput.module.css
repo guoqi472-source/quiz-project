@@ -1,0 +1,33 @@
+.switch {
+  width: 50px;
+  background: red;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  padding: 4px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.switch input {
+  display: none;
+}
+
+.switch span {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 4px;
+
+  transition: 0.2s;
+}
+
+.switch input:checked + span {
+  transform: translateX(26px);
+}
+
+.switch:has(input:checked) {
+  background: green;
+}

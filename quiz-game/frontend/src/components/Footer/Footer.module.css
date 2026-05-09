@@ -1,3 +1,73 @@
-.container {
-    border: 1px solid red;
+.footer {
+  margin-top: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--t2);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 1.75rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.brandLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--t1);
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--cta-text);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.brandText {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.tagline {
+  color: var(--t2);
+  font-size: 0.92rem;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--t2);
+}
+
+.dot {
+  color: var(--t3);
+}
+
+@media (max-width: 600px) {
+  .brandLine {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
 }
