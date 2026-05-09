@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../lib/api';
-import './Leaderboard.css';
+import styles from './Leaderboard.module.css';
 
 export default function Leaderboard() {
   const [categories, setCategories] = useState([]);
@@ -12,12 +12,14 @@ export default function Leaderboard() {
   // Fetch categories on component mount
   useEffect(() => {
     fetchCategories();
+    // Load overall leaderboard initially
+    fetchOverallLeaderboard();
   }, []);
 
-  // Fetch leaderboard when category is selected
+  // Fetch category leaderboard when category is selected
   useEffect(() => {
     if (selectedCategory) {
-      fetchLeaderboard();
+      fetchCategoryLeaderboard();
     }
   }, [selectedCategory]);
 
@@ -26,44 +28,63 @@ export default function Leaderboard() {
       setError('');
       const data = await apiRequest('/leaderboard');
       setCategories(data);
-      // Set first category as default
-      if (data.length > 0) {
-        setSelectedCategory(data[0]._id);
-      }
     } catch (err) {
       setError('Failed to load categories');
       console.error(err);
     }
   };
 
-  const fetchLeaderboard = async () => {
+  const fetchOverallLeaderboard = async () => {
     try {
       setLoading(true);
       setError('');
-      const data = await apiRequest(`/leaderboard/category/${selectedCategory}`);
+      const data = await apiRequest('/leaderboard/rankings/overall');
       setLeaderboard(data);
     } catch (err) {
-      setError('Failed to load leaderboard');
+      setError('Failed to load overall leaderboard');
       console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
+  const fetchCategoryLeaderboard = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      const data = await apiRequest(`/leaderboard/rankings/category/${selectedCategory}`);
+      setLeaderboard(data);
+    } catch (err) {
+      setError('Failed to load category leaderboard');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCategoryChange = (e) => {
+    const value = e.target.value;
+    setSelectedCategory(value);
+    if (!value) {
+      // If cleared, load overall leaderboard
+      fetchOverallLeaderboard();
+    }
+  };
+
   return (
-    <div className="leaderboard-container">
-      <h1>Leaderboard</h1>
+    <div className={styles.container}>
+      <h1 className={styles.title}>Leaderboard</h1>
 
       {/* Category Dropdown */}
-      <div className="category-selector">
-        <label htmlFor="category-select">Select Category: </label>
+      <div className={styles.categorySelector}>
+        <label htmlFor="category-select" className={styles.label}>Select Category: </label>
         <select
           id="category-select"
           value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          className="category-dropdown"
+          onChange={handleCategoryChange}
+          className={styles.dropdown}
         >
-          <option value="">-- Choose a category --</option>
+          <option value="">-- All Categories (Total Score) --</option>
           {categories.map((cat) => (
             <option key={cat._id} value={cat._id}>
               {cat.categoryName}
@@ -73,45 +94,46 @@ export default function Leaderboard() {
       </div>
 
       {/* Error Message */}
-      {error && <div className="error-message">{error}</div>}
+      {error && <div className={styles.errorMessage}>{error}</div>}
 
       {/* Leaderboard Table */}
       {loading ? (
-        <div className="loading">Loading leaderboard...</div>
+        <div className={styles.loading}>Loading leaderboard...</div>
       ) : (
-        <div className="leaderboard-table-wrapper">
+        <div className={styles.tableWrapper}>
           {leaderboard.length > 0 ? (
-            <table className="leaderboard-table">
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>Rank</th>
                   <th>Username</th>
                   <th>Email</th>
-                  <th>Avg Score</th>
-                  <th>Max Score</th>
-                  <th>Attempts</th>
+                  <th>{selectedCategory ? 'Best Score' : 'Total Score'}</th>
+          
                 </tr>
               </thead>
               <tbody>
                 {leaderboard.map((entry, index) => (
-                  <tr key={entry.userId} className={index < 3 ? `rank-${index + 1}` : ''}>
-                    <td className="rank">
-                      {index === 0 && <span className="medal">🥇</span>}
-                      {index === 1 && <span className="medal">🥈</span>}
-                      {index === 2 && <span className="medal">🥉</span>}
+                  <tr key={entry.userId} className={index < 3 ? styles[`rank${index + 1}`] : ''}>
+                    <td className={styles.rankCell}>
+                      {index === 0 && <span className={styles.medal}>🥇</span>}
+                      {index === 1 && <span className={styles.medal}>🥈</span>}
+                      {index === 2 && <span className={styles.medal}>🥉</span>}
                       {index >= 3 && <span>{index + 1}</span>}
                     </td>
-                    <td>{entry.username}</td>
-                    <td>{entry.email}</td>
-                    <td className="score">{entry.avgScore}%</td>
-                    <td className="score">{entry.maxScore}%</td>
-                    <td>{entry.totalAttempts}</td>
+                    <td className={styles.cell}>{entry.username}</td>
+                    <td className={styles.cell}>{entry.email}</td>
+                    <td className={styles.scoreCell}>{selectedCategory ? entry.maxScore : entry.totalScore}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           ) : (
-            <p className="no-data">No attempts yet for this category</p>
+            <p className={styles.noData}>
+              {selectedCategory 
+                ? 'No one has attempted this category yet' 
+                : 'No leaderboard data available'}
+            </p>
           )}
         </div>
       )}

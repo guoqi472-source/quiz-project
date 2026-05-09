@@ -1,187 +1,274 @@
-.leaderboard-container {
-  max-width: 1000px;
+.container {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f2 100%);
 }
 
-.leaderboard-container h1 {
+.title {
   text-align: center;
-  color: #333;
-  margin-bottom: 30px;
-  font-size: 2.5em;
+  color: #2c5aa0;
+  margin-bottom: 40px;
+  font-size: 2.8em;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 /* Category Selector */
-.category-selector {
+.categorySelector {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30px;
   gap: 15px;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.1);
+  flex-wrap: wrap;
 }
 
-.category-selector label {
-  font-weight: 600;
-  color: #555;
-  font-size: 1.1em;
-}
-
-.category-dropdown {
-  padding: 10px 15px;
-  border: 2px solid #4CAF50;
-  border-radius: 5px;
+.label {
+  font-weight: 700;
+  color: #2c5aa0;
   font-size: 1em;
+  white-space: nowrap;
+}
+
+.dropdown {
+  padding: 12px 18px;
+  border: 2px solid #2c5aa0;
+  border-radius: 8px;
+  font-size: 0.95em;
   cursor: pointer;
   background-color: white;
-  transition: all 0.3s ease;
+  color: #333;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 280px;
+  font-weight: 500;
 }
 
-.category-dropdown:hover {
-  border-color: #45a049;
-  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+.dropdown:hover {
+  border-color: #1e3f66;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.2);
+  transform: translateY(-2px);
 }
 
-.category-dropdown:focus {
+.dropdown:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+  box-shadow: 0 0 0 4px rgba(44, 90, 160, 0.15);
 }
 
 /* Loading & Error */
 .loading,
-.error-message {
+.errorMessage {
   text-align: center;
-  padding: 20px;
+  padding: 30px;
   font-size: 1.1em;
-  margin: 20px 0;
+  margin: 30px 0;
+  border-radius: 8px;
+  animation: slideIn 0.3s ease-out;
 }
 
-.error-message {
-  background-color: #ffebee;
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.errorMessage {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
   color: #c62828;
-  border-radius: 5px;
-  border: 1px solid #f44336;
+  border: 2px solid #ef5350;
+  font-weight: 600;
 }
 
 .loading {
-  color: #666;
+  background: white;
+  color: #2c5aa0;
+  border: 2px solid #2c5aa0;
+  font-weight: 600;
 }
 
 /* Leaderboard Table */
-.leaderboard-table-wrapper {
+.tableWrapper {
   overflow-x: auto;
-  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(44, 90, 160, 0.15);
 }
 
-.leaderboard-table {
+.table {
   width: 100%;
   border-collapse: collapse;
   background-color: white;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
-.leaderboard-table thead {
-  background-color: #4CAF50;
+.table thead {
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3f66 100%);
   color: white;
 }
 
-.leaderboard-table th {
-  padding: 15px;
-  text-align: left;
-  font-weight: 600;
+.table th {
+  padding: 20px;
+  text-align: center;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: 0.9em;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
+  color: white;
 }
 
-.leaderboard-table tbody tr {
-  border-bottom: 1px solid #eee;
-  transition: background-color 0.2s ease;
+.table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
 }
 
-.leaderboard-table tbody tr:hover {
-  background-color: #f5f5f5;
+.table tbody tr:hover {
+  background-color: #e8f4f8;
+  transform: scale(1.01);
 }
 
-.leaderboard-table td {
-  padding: 15px;
+.table td {
+  padding: 16px 20px;
   color: #333;
+  font-weight: 500;
+  text-align: center;
 }
 
-/* Rank styling */
-.rank {
-  font-weight: bold;
-  text-align: center;
-  min-width: 60px;
+/* Rank Cell */
+.rankCell {
+  font-weight: 700;
+  color: #2c5aa0;
+  min-width: 80px;
+  font-size: 1.05em;
 }
 
 .medal {
-  font-size: 1.5em;
-  margin-right: 5px;
+  font-size: 1.8em;
+  margin-right: 8px;
+  display: inline-block;
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Score Cell */
+.scoreCell {
+  font-weight: 700;
+  color: #2c5aa0;
+  font-size: 1.1em;
+}
+
+/* Cell */
+.cell {
+  text-align: center;
 }
 
 /* Highlight top 3 */
-.rank-1 {
-  background-color: #fff8e1;
-}
-
-.rank-2 {
-  background-color: #f3e5f5;
-}
-
-.rank-3 {
-  background-color: #fce4ec;
-}
-
-/* Score styling */
-.score {
+.rank1 {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #FFD700;
   font-weight: 600;
-  color: #4CAF50;
-  text-align: center;
+}
+
+.rank2 {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #C0C0C0;
+  font-weight: 600;
+}
+
+.rank3 {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #CD7F32;
+  font-weight: 600;
 }
 
 /* No data message */
-.no-data {
+.noData {
   text-align: center;
-  padding: 40px;
-  color: #999;
+  padding: 60px 40px;
+  color: #7f8c8d;
   font-size: 1.1em;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.1);
+  animation: slideIn 0.3s ease-out;
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
-  .leaderboard-container {
-    padding: 10px;
+  .container {
+    padding: 20px 15px;
   }
 
-  .leaderboard-container h1 {
-    font-size: 1.8em;
-    margin-bottom: 20px;
+  .title {
+    font-size: 2em;
+    margin-bottom: 30px;
   }
 
-  .category-selector {
+  .categorySelector {
     flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+    padding: 20px;
   }
 
-  .category-selector label {
+  .label {
+    width: 100%;
     text-align: center;
   }
 
-  .category-dropdown {
+  .dropdown {
     width: 100%;
+    min-width: unset;
   }
 
-  .leaderboard-table th,
-  .leaderboard-table td {
-    padding: 10px;
+  .table th,
+  .table td {
+    padding: 12px;
     font-size: 0.9em;
   }
 
   .medal {
-    font-size: 1.2em;
+    font-size: 1.5em;
+    margin-right: 5px;
+  }
+
+  .rankCell {
+    min-width: 60px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5em;
+  }
+
+  .table th {
+    font-size: 0.75em;
+    padding: 10px;
+  }
+
+  .table td {
+    padding: 10px;
+    font-size: 0.85em;
+  }
+
+  .dropdown {
+    font-size: 0.9em;
   }
 }
