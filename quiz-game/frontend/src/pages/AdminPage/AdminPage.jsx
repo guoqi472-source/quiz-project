@@ -57,7 +57,7 @@ function AdminPage() {
     <main className='app-layout'>
       <Navbar 
         links={[
-          { id: "admin-workface", label: "Workspace", path: `/admin#${active}` },
+          { id: "admin-workspace", label: "Workspace", path: `/admin#${active}` },
           { id: "admin-register", label: "Create Admin", path: "/admin/register" },
         ]}
       />
