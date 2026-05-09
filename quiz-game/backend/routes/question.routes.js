@@ -10,7 +10,8 @@ const {
   getAllQuestions,
   getQuestionsByCategory,
   updateQuestion,
-  deleteQuestion
+  deleteQuestion,
+  bulkImportQuestions
 } = require('../controllers/question.controller');
 
 router.post('/', requireAuth, requireAdmin, createQuestion);
@@ -18,5 +19,6 @@ router.get('/', requireAuth, requireAdmin, getAllQuestions);
 router.get('/category/:id', getQuestionsByCategory);
 router.put('/:id', requireAuth, requireAdmin, updateQuestion);
 router.delete('/:id', requireAuth, requireAdmin, deleteQuestion);
+router.post('/bulk-import', requireAuth, requireAdmin, bulkImportQuestions);
 
 module.exports = router;
