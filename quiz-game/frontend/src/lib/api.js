@@ -174,6 +174,45 @@ export function deleteQuestion(id) {
   });
 }
 
+// ==================== ATTEMPTS APIs ====================
+
+export function getUserAttempts() {
+  const token = getToken();
+  
+  return apiRequest('/attempts/all', {
+    method: 'GET',
+    token,
+  });
+}
+
+export function getAttemptsByCategory(categoryId) {
+  const token = getToken();
+
+  return apiRequest(`/attempts/category/${categoryId}`, {
+    method: 'GET',
+    token,
+  });
+}
+
+export function getAttemptDetail(attemptId) {
+  const token = getToken();
+
+  return apiRequest(`/attempts/${attemptId}`, {
+    method: 'GET',
+    token,
+  });
+}
+
+export function getAttemptStats(categoryId = null) {
+  const token = getToken();
+  const query = categoryId ? `?categoryId=${categoryId}` : '';
+
+  return apiRequest(`/attempts/stats${query}`, {
+    method: 'GET',
+    token,
+  });
+}
+
 export function createBulkQuestions(data) {
   const token = getToken();
 

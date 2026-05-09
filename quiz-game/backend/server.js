@@ -15,6 +15,9 @@ const usersRoutes = require('./routes/users.routes');
 
 // Fail loudly on insecure or missing environment before touching DB or HTTP.
 validateEnv();
+const attemptsRoutes = require('./routes/attempts.routes');
+const leaderboardRoutes = require('./routes/leaderboard.routes');
+
 
 const app = express();
 
@@ -55,5 +58,7 @@ app.use('/api/users', usersRoutes);
 // and any unhandled exceptions (generic 500, no stack trace echoed).
 app.use(errorHandler);
 
+app.use('/api/attempts',attemptsRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on ${PORT}`));

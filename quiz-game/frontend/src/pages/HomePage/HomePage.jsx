@@ -5,6 +5,7 @@ import HeroSection from "./HeroSection/HeroSection";
 import AboutSection from "./AboutSection/AboutSection";
 import CategorySection from "./CategorySection/CategorySection";
 import ReviewSection from "./ReviewSection/ReviewSection";
+import LeaderboardSection from "./LeaderboardSection/LeaderboardSection";
 import ActionSection from "./ActionSection/ActionSection";
 
 function HomePage() {
@@ -18,6 +19,7 @@ function HomePage() {
   const navLinks = [
     { id: "features", label: "Features" },
     { id: "categories", label: "Categories" },
+    { id: "leaderboard", label: "Leaderboard" },
     { id: "reviews", label: "Reviews" },
   ]
 
@@ -34,6 +36,8 @@ function HomePage() {
         <AboutSection />
 
         <CategorySection />
+
+        <LeaderboardSection />
 
         <ReviewSection />
 

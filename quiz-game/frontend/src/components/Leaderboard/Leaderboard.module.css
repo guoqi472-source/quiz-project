@@ -1,0 +1,274 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f2 100%);
+}
+
+.title {
+  text-align: center;
+  color: #2c5aa0;
+  margin-bottom: 40px;
+  font-size: 2.8em;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Category Selector */
+.categorySelector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.1);
+  flex-wrap: wrap;
+}
+
+.label {
+  font-weight: 700;
+  color: #2c5aa0;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.dropdown {
+  padding: 12px 18px;
+  border: 2px solid #2c5aa0;
+  border-radius: 8px;
+  font-size: 0.95em;
+  cursor: pointer;
+  background-color: white;
+  color: #333;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 280px;
+  font-weight: 500;
+}
+
+.dropdown:hover {
+  border-color: #1e3f66;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.2);
+  transform: translateY(-2px);
+}
+
+.dropdown:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(44, 90, 160, 0.15);
+}
+
+/* Loading & Error */
+.loading,
+.errorMessage {
+  text-align: center;
+  padding: 30px;
+  font-size: 1.1em;
+  margin: 30px 0;
+  border-radius: 8px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.errorMessage {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  color: #c62828;
+  border: 2px solid #ef5350;
+  font-weight: 600;
+}
+
+.loading {
+  background: white;
+  color: #2c5aa0;
+  border: 2px solid #2c5aa0;
+  font-weight: 600;
+}
+
+/* Leaderboard Table */
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(44, 90, 160, 0.15);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3f66 100%);
+  color: white;
+}
+
+.table th {
+  padding: 20px;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.8px;
+  color: white;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #e8f4f8;
+  transform: scale(1.01);
+}
+
+.table td {
+  padding: 16px 20px;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Rank Cell */
+.rankCell {
+  font-weight: 700;
+  color: #2c5aa0;
+  min-width: 80px;
+  font-size: 1.05em;
+}
+
+.medal {
+  font-size: 1.8em;
+  margin-right: 8px;
+  display: inline-block;
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Score Cell */
+.scoreCell {
+  font-weight: 700;
+  color: #2c5aa0;
+  font-size: 1.1em;
+}
+
+/* Cell */
+.cell {
+  text-align: center;
+}
+
+/* Highlight top 3 */
+.rank1 {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #FFD700;
+  font-weight: 600;
+}
+
+.rank2 {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #C0C0C0;
+  font-weight: 600;
+}
+
+.rank3 {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1) 0%, transparent 100%);
+  border-left: 5px solid #CD7F32;
+  font-weight: 600;
+}
+
+/* No data message */
+.noData {
+  text-align: center;
+  padding: 60px 40px;
+  color: #7f8c8d;
+  font-size: 1.1em;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.1);
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 15px;
+  }
+
+  .title {
+    font-size: 2em;
+    margin-bottom: 30px;
+  }
+
+  .categorySelector {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .label {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dropdown {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px;
+    font-size: 0.9em;
+  }
+
+  .medal {
+    font-size: 1.5em;
+    margin-right: 5px;
+  }
+
+  .rankCell {
+    min-width: 60px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5em;
+  }
+
+  .table th {
+    font-size: 0.75em;
+    padding: 10px;
+  }
+
+  .table td {
+    padding: 10px;
+    font-size: 0.85em;
+  }
+
+  .dropdown {
+    font-size: 0.9em;
+  }
+}

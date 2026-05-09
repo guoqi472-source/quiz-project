@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
 import Quiz from "../../components/Quiz/Quiz";
@@ -23,6 +24,9 @@ function UserPage() {
             Pick a category below to start a new quiz. Your session stays active across
             page reloads, and your answers are scored against the saved key.
           </p>
+          <Link to="/attempts" className={styles.attemptsLink}>
+            📋 View Your Attempts History
+          </Link>
         </section>
 
         <section className={styles.quizPanel}>

@@ -13,6 +13,8 @@ import AdminPage from './pages/AdminPage/AdminPage'
 import HomePage from './pages/HomePage/HomePage'
 import UserPage from './pages/UserPage/UserPage'
 import NotFound from './pages/NotFound/NotFound'
+import LeaderboardPage from './pages/LeaderboardPage/LeaderboardPage'
+import AttemptsPage from './pages/AttemptsPage/AttemptsPage'
 
 import AuthPage from './pages/AuthPage/AuthPage'
 
@@ -20,6 +22,10 @@ export const router = createBrowserRouter([
   {
     path: '/auth-page',
     element: <AuthPage />,
+  },
+  {
+    path: '/leaderboard',
+    element: <LeaderboardPage />,
   },
   {
     element: <PublicOnlyRoute />,
@@ -48,6 +54,10 @@ export const router = createBrowserRouter([
       {
         path: '/user',
         element: <UserPage />
+      },
+      {
+        path: '/attempts',
+        element: <AttemptsPage />
       }
     ],
   },

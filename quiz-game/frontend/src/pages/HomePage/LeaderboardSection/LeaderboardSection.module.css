@@ -1,0 +1,191 @@
+.leaderboardSection {
+  background-color: var(--surface);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 4rem;
+  min-height: calc(80vh - var(--nav-height));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--accent);
+  font-weight: bolder;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.leaderboardSection > .content > h1 {
+  font-weight: bolder;
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.description {
+  color: var(--t2);
+  max-width: 100%;
+  font-size: large;
+  margin-bottom: 2rem;
+}
+
+.leaderboardPreview {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background-color: var(--raised);
+  border-bottom: 2px solid var(--border);
+}
+
+.table th {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--t1);
+  font-size: 0.95rem;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--raised);
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table td {
+  padding: 1.2rem 1.5rem;
+  color: var(--t1);
+}
+
+.rankCell {
+  width: 80px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.medal {
+  font-size: 1.5rem;
+  display: inline-block;
+  min-width: 2rem;
+}
+
+.number {
+  font-weight: 600;
+  color: var(--t2);
+}
+
+.playerCell {
+  text-align: center;
+  font-weight: 500;
+  color: var(--t1);
+}
+
+.scoreCell {
+  text-align: center;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+.loading {
+  color: var(--t2);
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.noData {
+  text-align: center;
+  padding: 2rem;
+  color: var(--t2);
+}
+
+.viewButton {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 2rem;
+  background-color: var(--accent);
+  color: var(--surface);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid var(--accent);
+}
+
+.viewButton:hover {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .leaderboardSection {
+    padding: 2rem;
+  }
+
+  .leaderboardSection > .content > h1 {
+    font-size: 2rem;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .rankCell {
+    width: 60px;
+  }
+
+  .medal {
+    font-size: 1.2rem;
+  }
+
+  .scoreCell {
+    font-size: 1rem;
+  }
+
+  .viewButton {
+    width: 100%;
+    text-align: center;
+  }
+}
