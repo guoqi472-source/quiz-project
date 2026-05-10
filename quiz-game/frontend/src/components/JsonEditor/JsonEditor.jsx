@@ -9,6 +9,7 @@ import validateQuestions from "../../lib/editor/editorValidation.js"
 import formatJsonEditor from '../../lib/editor/formatJsonEditor.js'
 import { displayToast } from '../Toast/displayToast.jsx';
 import { createBulkQuestions } from '../../lib/api.js'
+import { useTheme } from '../../context/ThemeContext/useTheme'
 
 const example = `[
   {
@@ -26,12 +27,18 @@ const example = `[
 ]`;
 
 export default function JsonEditor() {
+	const { theme } = useTheme();
+
 	const editorRef = useRef(null);
+
 	const [value, setValue] = useState(example);
+
 	const [state, setState] = useState(STATE.EDIT);	
 	const [isDirty, setIsDirty] = useState(false);
+
 	const [formatError, setFormatError] = useState([])
 	const [validateResult, setValidateResult] = useState([]);
+
   const [createLoading, setCreateLoading] = useState(false);
 
 	const [codeInfo, setCodeInfo] = useState(() => ({
@@ -39,11 +46,9 @@ export default function JsonEditor() {
   	chars: example.length,
 		items: null,
 	}));
-  const [dark, setDark] = useState(false);
 
 	const onMount = (editor) => {
 		editorRef.current = editor;
-		editor.focus();
 	}
 
 	const updateStats = (text) => {
@@ -104,6 +109,12 @@ export default function JsonEditor() {
 		const editor = editorRef.current;
   	if (!editor) return;
 
+		const confirm = window.confirm(
+			"Are you sure you want to submit all questions?"
+		);
+
+		if (!confirm) return;
+
 		try{
 			setCreateLoading(true);
 			setState(STATE.SUBMIT);
@@ -144,16 +155,17 @@ export default function JsonEditor() {
 		}
 	} 
 
+
   return (
 		<div className={styles.container}>
 			<div>
-				<EditorHeader dark={dark} setDark={setDark} codeInfo={codeInfo} state={state} />
+				<EditorHeader theme={theme} codeInfo={codeInfo} state={state}  />
 				
 				<Editor 
 					className={styles.editor}
 					height="50vh" 
 					defaultLanguage="json" 
-					theme={dark ? 'vs-dark' : 'vs'}
+					theme={(theme === 'dark') ? 'vs-dark' : 'vs'}
 					onMount={onMount}
 					value={value}
 					onChange={
@@ -211,7 +223,7 @@ export default function JsonEditor() {
   				disabled={state !== STATE.VALIDATE || isDirty || createLoading}
 					onClick={() => handleSubmit()}
 				>
-					Submit
+					Import
 				</button>
 
 			</div>
