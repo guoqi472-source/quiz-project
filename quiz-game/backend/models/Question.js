@@ -91,7 +91,7 @@ questionSchema.statics.getAllQuestions = async function () {
  * Purpose: Fetches all questions from the database of a specific category
  * 
  * @param   {string} categoryId   The category ID to filter the questions to retrieve
- * @returns {Promise<Object[]>}   An array of all question document in a specific category
+ * @returns {Promise<Object[]>}   An array of all question documents in a specific category
  * @throws  {Error}               If the categoryId is missing
  */
 questionSchema.statics.getQuestionsByCategory = async function (categoryId) {
