@@ -12,10 +12,10 @@ const createCategory = async (req, res) => {
     const { categoryName } = req.body;
     const category = await Category.createCategory({ categoryName });
     
-    return res.status(201).json({ success: true, data: category });
+    return res.status(200).json({ success: true, data: category });
 
   } catch(error) {
-    return res.status(400).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: error.message });
   }
 }
 
@@ -46,7 +46,7 @@ const updateCategory = async (req, res) => {
     return res.status(200).json({ success: true, data: category }); 
 
   } catch (error) {
-    return res.status(400).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -62,7 +62,7 @@ const deleteCategory = async (req, res) => {
 
     return res.status(200).json({ success: true, data: category }); 
   } catch (error) {
-    return res.status(400).json({ success: false, error: error.message }); 
+    return res.status(500).json({ success: false, error: error.message }); 
   }
 };
 

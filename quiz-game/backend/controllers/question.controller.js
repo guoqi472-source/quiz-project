@@ -16,7 +16,7 @@ const createQuestion = async (req, res) => {
     }
 
     const question = await Question.createQuestion({ categoryID, questionText, answerOptions, correctAnswer });
-    return res.status(201).json({ success: true, data: question });
+    return res.status(200).json({ success: true, data: question });
 
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });
@@ -45,12 +45,8 @@ const getAllQuestions = async (req, res) => {
 const getQuestionsByCategory = async (req, res) => {
   try {
     const { id } = req.params;
-    const questions = await Question.find({
-      category: id,
-      isActive: true,
-    })
-      .select('-correctAnswer')
-      .populate('category');
+    
+    const questions = await Question.getQuestionsByCategory(id);
 
     return res.status(200).json({ success: true, data: questions });
   } catch (error) {
