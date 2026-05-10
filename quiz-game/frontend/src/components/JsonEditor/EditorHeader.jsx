@@ -5,10 +5,13 @@ const steps = [
   { key: STATE.EDIT, label: "Edit", className: styles.edit },
   { key: STATE.FORMAT, label: "Format", className: styles.format },
   { key: STATE.VALIDATE, label: "Validate", className: styles.validate },
-  { key: STATE.SUBMIT, label: "Submit", className: styles.submit },
+  { key: STATE.SUBMIT, label: "Import", className: styles.submit },
 ];
 
-function EditorHeader({ dark, setDark, codeInfo, state }) {
+function EditorHeader({ theme, codeInfo, state }) {
+
+	const themeMode = theme === 'dark' ? '🌙 Dark' : '☀️ Light';
+
   return (
     <div className={styles.header}>
 			
@@ -39,11 +42,7 @@ function EditorHeader({ dark, setDark, codeInfo, state }) {
 					}
 				</span>
 
-				<button
-					onClick={() => setDark((d) => !d)}
-				>
-					{dark ? '🌙 Dark' : '☀️ Light'}
-				</button>
+				<button disabled={true}> {themeMode} </button>
 			</div>
     </div>
 	)
