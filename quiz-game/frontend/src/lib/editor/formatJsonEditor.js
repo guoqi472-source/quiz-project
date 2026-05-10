@@ -21,7 +21,11 @@ const formatJsonEditor = async (
 		setState(STATE.FORMAT)
 		setIsDirty(false);
 	} catch (error) {
-		setFormatError([error])
+		setFormatError([{
+			index: '😵',
+			field: "—",
+			message: error.message,
+		}])
 	}
 };
 
