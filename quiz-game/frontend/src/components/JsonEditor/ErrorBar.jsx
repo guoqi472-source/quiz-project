@@ -7,7 +7,7 @@ function ErrorBar({ validateMessageArray = [], formatMessageArray = [], state, i
 
   if (!hasFormatErrors && !hasValidationErrors) {
     return (
-      <div className={styles.errorBar}>
+      <div className={`${styles.errorBar} ${styles.noError}`}>
         {state === STATE.EDIT ? <p>Edit JSON above - then click <i>FORMAT</i></p> : null} 
         {state === STATE.FORMAT ? <p>Click <i>VALIDATE</i> to check your input before importing json</p> : null} 
         {state === STATE.VALIDATE ? <p>Click <i>SUBMIT</i> to import your questions</p> : null} 

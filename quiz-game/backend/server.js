@@ -13,6 +13,10 @@ const questionRoutes = require('./routes/question.routes');
 const quizRoutes = require('./routes/quiz.routes');
 const usersRoutes = require('./routes/users.routes');
 
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./swagger");
+
+
 // Fail loudly on insecure or missing environment before touching DB or HTTP.
 validateEnv();
 const attemptsRoutes = require('./routes/attempts.routes');
@@ -53,6 +57,11 @@ app.use('/api/dashboard-info', dashboardRoutes);
 app.use('/api/questions', questionRoutes);
 app.use('/api/quiz', quizRoutes);
 app.use('/api/users', usersRoutes);
+
+
+if (process.env.NODE_ENV !== "production") {
+  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 // Global error handler — must be last. Catches JSON parse errors (clean 400)
 // and any unhandled exceptions (generic 500, no stack trace echoed).

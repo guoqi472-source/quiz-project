@@ -1,9 +1,11 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.css";
 import { useAuth } from "../../context/useAuth";
+import { useTheme } from '../../context/ThemeContext/useTheme'
 
 function Navbar({ links = [], onScroll }) {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const { toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -16,15 +18,6 @@ function Navbar({ links = [], onScroll }) {
   function handleLogout() {
     logout();
     navigate("/", { replace: true });
-  }
-
-  // Theme toggle — placeholder hook for the upcoming dark/light toggle.
-  // Flips the data-theme attribute on <html> so index.css variables swap.
-  function handleThemeToggle() {
-    const root = document.documentElement;
-
-  root.dataset.theme =
-    root.dataset.theme === "dark" ? "light" : "dark";
   }
 
   const homeHref = isAuthenticated
@@ -70,7 +63,7 @@ function Navbar({ links = [], onScroll }) {
           <button
             type="button"
             className={styles.iconButton}
-            onClick={handleThemeToggle}
+            onClick={toggleTheme}
             aria-label="Toggle dark and light theme"
             title="Toggle theme"
           >
