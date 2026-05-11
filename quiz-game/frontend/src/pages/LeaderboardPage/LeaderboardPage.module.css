@@ -8,20 +8,20 @@
   left: 32px;
   z-index: 1;
   padding: 0.75rem 1.1rem;
-  border: 1px solid #2c5aa0;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: white;
-  color: #2c5aa0;
+  background: var(--surface);
+  color: var(--accent);
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.12);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.12);
   transition: all 0.2s ease;
 }
 
 .backButton:hover {
-  background: #2c5aa0;
-  color: white;
+  background: var(--accent);
+  color: var(--cta-text);
   transform: translateY(-1px);
 }
 
