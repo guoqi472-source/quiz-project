@@ -183,3 +183,97 @@ The Question model consists of a category field.
 - dotenv
 
 ---
+
+
+# Data Model Design
+
+## Attempts Schema
+
+## Category Schema
+Represents quiz categories used for categorised questions.
+
+### Fields
+```json
+{
+  "categoryName": "string",
+  "isDefault": false,
+  "timestamps": true
+}
+```
+
+### Validation
+- Category Name is a required trimmed field.
+- `isDefault` is used at server startup to ensure database contains a default value.
+
+## Question Schema
+Represents quiz questions in the system.
+
+### Fields
+```json
+{
+  "category": "ObjectId (ref: Category)",
+  "questionText": "string",
+  "answerOptions": [
+    "string",
+    "string",
+    "string",
+    "string"
+  ],
+  "correctAnswer": "string",
+  "isActive": true,
+  "timestamps": true
+}
+```
+
+### Bulk Import
+- Bulk import accepts an array of question objects, each following the Question schema structure.
+- Categories are automatically created if they do not exist.
+- Questions are inserted in a single database operation.
+
+### Validation
+- Question Text is a required trimmed field.
+- Options cannot be empty strings.
+- Options must have exactly 4 answers.
+- Correct Answer must be a part of the answers in Options.
+- All fields are validated using a helper layer and at schema level.
+
+
+## Score Schema
+
+## User Schema
+
+---
+
+# API Design
+
+## Success Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+## Error Response
+
+```json
+{
+  "success": false,
+  "error": "Some Error Message"
+}
+```
+
+## Admin APIs (Authenticated & role=admin)
+
+                <ADD API Overview Here>
+
+## User APIs (Authenticated & role=user)
+
+                <ADD API Overview Here>
+
+## Public APIs (Unauthenticated)
+
+                <ADD API Overview Here>
+
+---
