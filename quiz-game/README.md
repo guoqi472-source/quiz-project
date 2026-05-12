@@ -133,18 +133,23 @@ flowchart TD
 
 ## Game Mechanics
 
-               <<< ADD GAME MECHANICS HERE >>>
+- Each quiz round consists of 10 multiple choice questions presented sequentially.
+- Each question has exactly 4 answer options, with only one correct answer.
+- Players select one answer per question and submit the entire quiz at the end of the round.
+- Each correct answer awards 1 point towards the final score, which is out of 10.
+- After submission, players see their total score.
+- Players can also review their past attempts after a round.
+- A public leaderboard ranks players by their average score across all attempts.
 
 ### Variation: Categorised Quiz Variation
 
 This application implements the **Categorised Quiz** variation.
 
-Users first select a category; only questions from that category are presented 
-The Question model consists of a category field.
+Users first select a category before starting a round. Only questions from that category are used to build the quiz, and each round is limited to 10 random active questions. The question data model includes a category reference so the quiz can be filtered by topic when the round is created.
 
 ### Variation Implementation
 
-          <<<   ADD SHORT DESCRIPTION OF HOW THE VARIATIONS WERE IMPLEMENTED {BUSINESS LOGIC ONLY, NOT CODING LOGIC}   >>>
+The variation is implemented as a category selection in the quiz flow. On the player side, the user must choose a category before the quiz can begin, and the interface will not start a round until that choice is made. On the backend, the quiz endpoint checks that the selected category exists, verifies there are at least 10 active questions available, and then randomly samples 10 active questions from that category to form the round. When the player submits answers, the selected category is sent back with the responses so the attempt is scored only against the questions drawn from that same category.
 
 
 ## Player Features
@@ -268,6 +273,34 @@ Represents quiz questions in the system.
 
 ## Score Schema
 
+Represents a completed quiz attempt by a user. The schema stores the user, the selected category, the total number of questions shown, the final score, and a per-question answer breakdown.
+
+### Fields
+```json
+{
+  "user": "ObjectId (ref: User)",
+  "category": "ObjectId (ref: Category)",
+  "totalQuestions": "number",
+  "score": "number",
+  "answers": [
+    {
+      "question": "ObjectId (ref: Question)",
+      "selectedOptionIndex": "number",
+      "isCorrect": "boolean"
+    }
+  ],
+  "timestamps": true
+}
+```
+
+### Validation
+- `user` is required and must reference a valid User document.
+- `category` is required and must reference a valid Category document.
+- `totalQuestions` is required and must be at least 1.
+- `score` is required and cannot be negative.
+- `answers` is required and must be an array of answer records.
+- Each answer record must include a `question` reference, a `selectedOptionIndex` between 0 and 3, and an `isCorrect` boolean.
+
 ## User Schema
 Represents both player and admin accounts. A single collection with a `role` field rather than two collections keeps auth uniform.
 
@@ -328,6 +361,8 @@ Endpoints requiring a valid Bearer JWT. The endpoint below is available to both 
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/auth/me` | Return the currently signed-in account from the bearer token. Used by `AuthContext` on every page load to refresh the cached user and to detect a revoked/expired/tampered token. |
+| GET | `/api/quiz/category/:id` | Get a quiz of 10 random active questions from the specified category. |
+| POST | `/api/quiz/submit` | Submit a completed quiz attempt. Request body includes the question IDs, the user's selected answers, and the category; the server scores the attempt, saves it to the database, and returns the attempt id, score, and total number of questions. |
 
 ## Public APIs (Unauthenticated)
 
@@ -338,6 +373,7 @@ Endpoints reachable without an authentication token.
 | POST | `/api/auth/register` | Register a new player account. Issues a JWT and returns the user so the frontend can sign them in immediately. |
 | POST | `/api/auth/login` | Player login. Returns a JWT plus the safe user object. Rejects admin accounts with 403 and a hint pointing at `/admin/login`. Per-IP rate-limited at 5 attempts per 15 minutes. |
 | POST | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. |
+| GET | `/api/dashboard-info` | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. |
 
 ---
 
@@ -455,7 +491,7 @@ npm run dev
 | Member 1    |            < YOUR RESPOSIBILITY>                   |
 | fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Dark Mode Implementation |
 | yjia0065    | Authentication & Access Control subsystem: User model, JWT issuance, login/register/me endpoints (split by role), `requireAuth` / `requireAdmin` middleware, login & admin-register rate limiters, admin seed script, admin-only `GET /api/users`. Frontend `AuthContext`, `ProtectedRoute` / `PublicOnlyRoute`, role-based routing. Backend security hardening (env validation, environment-aware CORS, JSON error middleware, 10 kB body cap, JWT algorithm pinning, NoSQL-injection guards). Auth-page styling (LoginPage, RegisterPage, AdminLogin, AdminRegister modules), Navbar / Footer polish, default-theme attribute. |
-| Member 4    |            < YOUR RESPOSIBILITY>                   |
+| ahan0946    | Taking a quiz (Score/answer model, Get/submit quiz endpoints, Quiz frontend component), Viewing immediate final score, Dashboard info endpoint |
 
 ---
 
