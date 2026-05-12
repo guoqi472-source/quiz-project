@@ -24,3 +24,43 @@ The application consists of four subsystems:
 RESTful API is used to connect frontend & backend, for requests and response.
 
 ---
+
+
+# System Architecture
+
+## System Overview
+```mermaid
+flowchart TD
+subgraph System Overview
+    Client[React Frontend]
+    Server[Express API Server]
+    DATABASE[(MongoDB Database)]
+
+    Client -->|HTTP Requests| Server
+    Server -->|Mongoose Queries| DATABASE
+    DATABASE -->|Response| Server
+    Server -->|JSON Response| Client
+end
+```
+
+## Frontend Architecture
+
+               <<< ADD Frontend Architecture HERE >>>
+
+## Backend Architecture
+
+               <<< ADD Backend Architecture HERE >>>
+
+### Admin System Flow
+```mermaid
+flowchart TD
+    A[React - Admin Page]
+    A --> B[Frontend API Layer]
+    B --> C[Express Routes: Categories / Questions]
+    C --> D[Middleware: Validation, Auth]
+    D --> E[Controllers: Request Handling]
+    E --> F[Helpers: Backend Request Body Validation]
+    F --> G[Mongoose Data Models]
+    G --> H[(MongoDB Database)]
+```
+
