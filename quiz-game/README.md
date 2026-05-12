@@ -277,3 +277,112 @@ Represents quiz questions in the system.
                 <ADD API Overview Here>
 
 ---
+
+
+# Authentication & Security
+
+        <<<   ADD BRIEF DESCRIPTION HERE    >>>
+
+* Zod is used for schema validation. * React Hook Form is used for form handling.
+* Middleware is used to handle input sanitization and request payload validation, to prevent malformed data.
+  
+## Security Features
+
+        <<<   ADD FEATURE DESCRIPTION HERE    >>>
+
+---
+
+# Installation & Setup
+
+## Clone Repository
+
+```bash
+git clone <repository-url>
+cd quiz-game
+```
+
+---
+
+## Install Dependencies
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+### Backend
+
+```bash
+cd backend
+npm install
+```
+
+---
+
+# Environment Configuration 
+
+## Backend 
+
+```env
+PORT=4000
+MONGO_URI=your_mongodb_connection
+JWT_SECRET=your_jwt_secret
+ADMIN_USERNAME=admin
+ADMIN_EMAIL=a@e.com
+ADMIN_PASSWORD=password
+NODE_ENV=deployment // OR `production`
+```
+
+## Frontend
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+# Running the Application
+
+## Backend
+
+```bash
+cd backend
+npm run dev
+```
+
+## Frontend
+
+```bash
+cd frontend
+npm run dev
+```
+
+---
+
+
+# API Documentation
+
+* Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backend server is running.
+
+---
+
+# Team Responsibilities
+
+| Team Member | Responsibility                                     |
+| ----------- | -------------------------------------------------- |
+| Member 1    |            < YOUR RESPOSIBILITY>                   |
+| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Dark Mode Implementation |
+| Member 3    |            < YOUR RESPOSIBILITY>                   |
+| Member 4    |            < YOUR RESPOSIBILITY>                   |
+
+---
+
+# Authors
+
+Developed as a part of the COMP4347/5347 assignment.
+
+
+
+
