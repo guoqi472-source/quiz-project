@@ -107,3 +107,79 @@ flowchart TD
 ```
 
 ---
+
+
+# Core Features
+
+
+## Game Mechanics
+
+               <<< ADD GAME MECHANICS HERE >>>
+
+### Variation: Categorised Quiz Variation
+
+This application implements the **Categorised Quiz** variation.
+
+Users first select a category; only questions from that category are presented 
+The Question model consists of a category field.
+
+### Variation Implementation
+
+          <<<   ADD SHORT DESCRIPTION OF HOW THE VARIATIONS WERE IMPLEMENTED {BUSINESS LOGIC ONLY, NOT CODING LOGIC}   >>>
+
+
+## Player Features
+
+               <<< ADD PLAYER FEATURES HERE >>>
+
+## Admin Features
+- Secure admin login interface.
+- Role-based access control.
+- Secure admin dashboard.
+- Creating new Admin user.
+- Question management (CRUD).
+- Category management (CRUD).
+- Bulk import questions through JSON.
+- Question activation/deactivation.
+- View users.
+- View a brief summary of system: 
+    - total number of users, 
+    - total number of questions, 
+    - average score, 
+    - total number of categories
+- Validation in both the frontend and backend.
+- Middleware ensuring authorised admin actions only.
+- Dashboad data is computed using database queries.
+- Admin routes are protected using JWT authentication and role-based access control.
+
+---
+
+# Technology Stack
+
+## Frontend
+
+- React
+- React Router
+- React Hook Form
+- Zod
+- @hookform/resolvers
+- Context API / useReducer
+- Monaco Editor (@monaco-editor/react)
+- react-hot-toast
+- ESLint
+- Vite
+
+## Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- bcrypt
+- Express Rate Limit
+- CORS
+- Swagger UI Express 
+- Swagger JSDoc
+- dotenv
+
+---
