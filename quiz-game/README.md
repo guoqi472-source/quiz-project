@@ -64,3 +64,46 @@ flowchart TD
     G --> H[(MongoDB Database)]
 ```
 
+
+## Project Structure
+
+```
+├── quiz-game
+│   ├── Assignment 2 Group Assignment Coversheet.doc
+│   ├── backend
+│   │   ├── .env.example
+│   │   ├── config
+│   │   ├── controllers
+│   │   ├── middleware
+│   │   ├── models
+│   │   ├── routes
+│   │   ├── scripts
+│   │   ├── utils
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── server.js    
+│   │   └── swagger.js
+│   │ 
+│   ├── docs
+│   │   └── individual-reflections
+│   │       
+│   ├── frontend
+│   │   ├── eslint.config.js
+│   │   ├── index.html
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   ├── src
+│   │   │   ├── components
+│   │   │   ├── context
+│   │   │   ├── index.css
+│   │   │   ├── lib
+│   │   │   ├── main.jsx
+│   │   │   ├── pages
+│   │   │   ├── routes.jsx
+│   │   │   └── styles
+│   │   └── vite.config.js
+│   └── README.md
+```
+
+---
