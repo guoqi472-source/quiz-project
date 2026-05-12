@@ -4,49 +4,44 @@ import styles from "./AdminCategories.module.css"
 import { useState, useEffect } from "react";
 import { getAllCategories, createCategory, updateCategory, deleteCategory } from "../../../lib/api";
 
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import categorySchema from '../../../lib/categorySchema.js';
+
 function AdminCategories() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [value, setValue] = useState("");
-  const [createLoading, setCreateLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(categorySchema),
+  });
 
   const [editId, setEditId] = useState(null);
   const [editValue, setEditValue] = useState("");
 
 
-  const handleCreate = async (event) => {
-    event.preventDefault();
+  const handleCreate = async (formData) => {
 
-    const sanitised = sanitiseInput(value);
-
-    if ( !sanitised ) {
-      displayToast("error", "Category name cannot be empty");
-      return;
-    }
-
-    if (sanitised.length < 3 || sanitised.length > 30) {
-      displayToast("error", "Category name must be between 3 and 30 character");
-      return;
-    }
+    const sanitised = sanitiseInput(formData.categoryName);
 
     try {
-      setCreateLoading(true);
-  
       const newCategory = await createCategory({  categoryName: sanitised  });
 
-      setData((prev = []) => [newCategory, ...(prev ?? [])]);
+      setData((prev) => [newCategory, ...(prev ?? [])]);
 
-      setValue("");
+      reset();
 
       displayToast("success", "Category created successfully");
 
     } catch ( error ) {
       displayToast("error", error.message);
-    } finally {
-      setCreateLoading(false);
-    }
+    } 
 
   }
 
@@ -130,19 +125,28 @@ function AdminCategories() {
   
   return (
     <section className={styles.container}>
-      <form className={styles.createCategory} onSubmit={handleCreate}>
+      <form 
+        className={styles.createCategory} 
+        onSubmit={handleSubmit(
+          handleCreate, (errors) => {displayToast("error", errors.categoryName?.message);}
+        )}
+      > 
         <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
+          {...register("categoryName")}
           placeholder="Create category..."
           className={styles.input}
         />
-
-        <button type="submit" disabled={createLoading}>
-          {createLoading ? "Creating..." : "Create"}
+      
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Creating..." : "Create"}
         </button>
 
       </form>
+      {errors.categoryName && (
+        <p className={styles.error}>
+          {errors.categoryName.message}
+        </p>
+      )}
       <hr />
       
       <div className={styles.categoryList}>
