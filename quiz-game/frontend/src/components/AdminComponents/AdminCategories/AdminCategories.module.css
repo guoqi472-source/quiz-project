@@ -6,6 +6,10 @@
   margin: 0 auto;
 }
 
+.container > hr {
+  color: var(--t1);
+}
+
 .createCategory {
   display: flex;
   gap: 0.5rem;
@@ -51,6 +55,7 @@
 .createCategory > button:hover {
   background: var(--accent-dim);
 }
+
 
 .categoryList {
   display: grid;
@@ -138,6 +143,13 @@
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 }
 
+.error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-left: 1rem;
+  font-weight: bolder;
+  transform: translateY(-10px);
+}
 
 @media (max-width: 600px) {
   .createCategory {
