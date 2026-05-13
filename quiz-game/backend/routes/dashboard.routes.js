@@ -3,6 +3,52 @@ const { getDashboardInfo } = require('../controllers/dashboard.controller');
 
 const router = express.Router();
 
+/**
+ * @openapi
+ * /api/dashboard-info:
+ *   get:
+ *     summary: Get dashboard summary metrics
+ *     tags:
+ *       - Dashboard
+ *     responses:
+ *       200:
+ *         description: Dashboard metrics retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       label:
+ *                         type: string
+ *                         example: TOTAL QUESTIONS
+ *                       value:
+ *                         type: number
+ *                         example: 150
+ *                       unit:
+ *                         type: string
+ *                         example: ''
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: server error
+ */
 router.get('/', getDashboardInfo);
 
 module.exports = router;
