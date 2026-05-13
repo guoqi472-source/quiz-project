@@ -17,7 +17,6 @@ export default function Quiz() {
   const [quizError, setQuizError] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOptionIndex, setSelectedOptionIndex] = useState(null);
-  const [answerLocked, setAnswerLocked] = useState(false);
   const [answers, setAnswers] = useState([]);
   const [notice, setNotice] = useState('');
   const [submitLoading, setSubmitLoading] = useState(false);
@@ -48,7 +47,6 @@ export default function Quiz() {
     setQuizError('');
     setCurrentIndex(0);
     setSelectedOptionIndex(null);
-    setAnswerLocked(false);
     setAnswers([]);
     setNotice('');
     setSubmitLoading(false);
@@ -72,7 +70,6 @@ export default function Quiz() {
     setAnswers([]);
     setCurrentIndex(0);
     setSelectedOptionIndex(null);
-    setAnswerLocked(false);
     setNotice('');
 
     try {
@@ -90,12 +87,12 @@ export default function Quiz() {
   const inQuiz = questions.length > 0 && !result;
 
   const handleOptionSelect = (index) => {
-    if (answerLocked) return;
+    if (answers[currentIndex]) return;
     setSelectedOptionIndex(index);
     setNotice('');
   };
 
-  const handleSubmitAnswer = () => {
+  const handleSubmitAnswer = async () => {
     if (selectedOptionIndex === null) {
       setNotice('Select an option to continue.');
       return;
@@ -103,67 +100,39 @@ export default function Quiz() {
 
     if (!currentQuestion) return;
 
-    setAnswerLocked(true);
-    setNotice('Answer submitted.');
-    setAnswers((prev) => {
-      const next = [...prev];
-      next[currentIndex] = {
-        questionId: currentQuestion._id,
-        selectedOptionIndex,
-      };
-      return next;
-    });
-  };
+    const updatedAnswers = [...answers];
+    updatedAnswers[currentIndex] = {
+      questionId: currentQuestion._id,
+      selectedOptionIndex,
+    };
+    setAnswers(updatedAnswers);
 
-  const handleNextQuestion = () => {
-    if (!answerLocked) {
-      setNotice('Submit your answer before moving on.');
-      return;
-    }
-    setCurrentIndex((prev) => prev + 1);
-    setSelectedOptionIndex(null);
-    setAnswerLocked(false);
-    setNotice('');
-  };
+    // last question
+    if (currentIndex === questions.length - 1) {
+      setSubmitLoading(true);
+      setSubmitError('');
+      setNotice('');
 
-  const handleFinishQuiz = async () => {
-    if (!currentQuestion) return;
-
-    if (!answerLocked) {
-      setNotice('Submit your answer before finishing.');
-      return;
-    }
-
-    const answersToSubmit = [...answers];
-    if (!answersToSubmit[currentIndex] && selectedOptionIndex !== null) {
-      answersToSubmit[currentIndex] = {
-        questionId: currentQuestion._id,
-        selectedOptionIndex,
-      };
-    }
-
-    const compactAnswers = answersToSubmit.filter(Boolean);
-    if (compactAnswers.length !== questions.length) {
-      setSubmitError('Please answer all questions before finishing.');
-      return;
-    }
-
-    setSubmitLoading(true);
-    setSubmitError('');
-    setNotice('');
-
-    try {
-      const submission = await submitQuizAttempt({
-        categoryId: selectedCategoryId,
-        answers: compactAnswers,
-      });
-      setResult(submission);
-    } catch (error) {
-      setSubmitError(error.message || 'Failed to submit quiz');
-    } finally {
-      setSubmitLoading(false);
+      try {
+        const compactAnswers = updatedAnswers.filter(Boolean);
+        const submission = await submitQuizAttempt({
+          categoryId: selectedCategoryId,
+          answers: compactAnswers,
+        });
+        setResult(submission);
+      } catch (error) {
+        setSubmitError(error.message || 'Failed to submit quiz');
+      } finally {
+        setSubmitLoading(false);
+      }
+    } else {
+      setCurrentIndex((prev) => prev + 1);
+      setSelectedOptionIndex(null);
+      setNotice('');
     }
   };
+
+
 
   return (
     <section className={styles.container}>
@@ -336,9 +305,9 @@ export default function Quiz() {
                   type="button"
                   className={`${styles.optionButton} ${
                     isSelected ? styles.optionSelected : ''
-                  } ${answerLocked ? styles.optionLocked : ''}`}
+                  } ${answers[currentIndex] ? styles.optionLocked : ''}`}
                   onClick={() => handleOptionSelect(index)}
-                  disabled={answerLocked}
+                  disabled={answers[currentIndex] !== undefined}
                 >
                   <span className={styles.optionBadge}>
                     {String.fromCharCode(65 + index)}
@@ -357,33 +326,14 @@ export default function Quiz() {
           )}
 
           <div className={styles.actions}>
-            {!answerLocked ? (
-              <button
-                type="button"
-                className={styles.primaryButton}
-                onClick={handleSubmitAnswer}
-                disabled={selectedOptionIndex === null}
-              >
-                Submit answer
-              </button>
-            ) : currentIndex < questions.length - 1 ? (
-              <button
-                type="button"
-                className={styles.primaryButton}
-                onClick={handleNextQuestion}
-              >
-                Next question
-              </button>
-            ) : (
-              <button
-                type="button"
-                className={styles.primaryButton}
-                onClick={handleFinishQuiz}
-                disabled={submitLoading}
-              >
-                {submitLoading ? 'Submitting...' : 'Finish quiz'}
-              </button>
-            )}
+            <button
+              type="button"
+              className={styles.primaryButton}
+              onClick={handleSubmitAnswer}
+              disabled={selectedOptionIndex === null || submitLoading}
+            >
+              {submitLoading ? 'Submitting...' : currentIndex === questions.length - 1 ? 'Submit quiz' : 'Submit answer'}
+            </button>
             <button
               type="button"
               className={styles.secondaryButton}
