@@ -25,7 +25,7 @@ const router = express.Router();
  *         schema:
  *           type: string
  *         description: Category ID
- *         example: 64f1a2b3c4d5e6f789012345
+ *         example: 69fb6171370611f30ee3c04c
  *     responses:
  *       200:
  *         description: Quiz questions retrieved successfully
@@ -45,8 +45,10 @@ const router = express.Router();
  *                       properties:
  *                         id:
  *                           type: string
+ *                           example: 69fb6171370611f30ee3c04c
  *                         categoryName:
  *                           type: string
+ *                           example: General Knowledge
  *                     totalQuestions:
  *                       type: number
  *                       example: 10
@@ -57,12 +59,27 @@ const router = express.Router();
  *                         properties:
  *                           _id:
  *                             type: string
- *                           question:
+ *                             example: 69fb6171370611f30ee3c04f
+ *                           category:
  *                             type: string
+ *                             example: 69fb6171370611f30ee3c04c
+ *                           questionText:
+ *                             type: string
+ *                             example: What is the capital of Australia?
  *                           answerOptions:
  *                             type: array
  *                             items:
  *                               type: string
+ *                               example: Canberra
+ *                           isActive:
+ *                             type: boolean
+ *                             example: true
+ *                           createdAt:
+ *                             type: string
+ *                             example: 2026-05-06T15:42:41.838Z
+ *                           updatedAt:
+ *                             type: string
+ *                             example: 2026-05-13T15:31:40.544Z
  *       400:
  *         description: Bad request (invalid category ID or insufficient questions)
  *         content:
@@ -75,6 +92,7 @@ const router = express.Router();
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: need at least 10 active questions in this category
  *       404:
  *         description: Category not found
  *         content:
@@ -87,6 +105,7 @@ const router = express.Router();
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: category not found
  *       500:
  *         description: Server error
  *         content:
@@ -99,6 +118,7 @@ const router = express.Router();
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: server error
  */
 router.get('/category/:id', requireAuth, getQuizQuestions);
 
@@ -124,7 +144,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *               categoryId:
  *                 type: string
  *                 description: The category ID for the quiz
- *                 example: 64f1a2b3c4d5e6f789012345
+ *                 example: 69fb6171370611f30ee3c04c
  *               answers:
  *                 type: array
  *                 description: Array of answers with question IDs and selected options
@@ -136,7 +156,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *                   properties:
  *                     questionId:
  *                       type: string
- *                       example: 64f1a2b3c4d5e6f789012346
+ *                       example: 69fb6171370611f30ee3c04f
  *                     selectedOptionIndex:
  *                       type: integer
  *                       minimum: 0
@@ -158,6 +178,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *                   properties:
  *                     attemptId:
  *                       type: string
+ *                       example: 6a049a1d95b509b4a77af997
  *                     score:
  *                       type: number
  *                       example: 8
@@ -176,6 +197,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: categoryId and answers are required
  *       404:
  *         description: Category not found
  *         content:
@@ -188,6 +210,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: category not found
  *       500:
  *         description: Server error
  *         content:
@@ -200,6 +223,7 @@ router.get('/category/:id', requireAuth, getQuizQuestions);
  *                   example: false
  *                 error:
  *                   type: string
+ *                   example: server error
  */
 router.post('/submit', requireAuth, submitQuizAttempt);
 

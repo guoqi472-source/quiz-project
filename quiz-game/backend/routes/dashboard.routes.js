@@ -35,6 +35,23 @@ const router = express.Router();
  *                       unit:
  *                         type: string
  *                         example: ''
+ *             examples:
+ *               sample:
+ *                 value:
+ *                   success: true
+ *                   data:
+ *                     - label: TOTAL QUESTIONS
+ *                       value: 150
+ *                       unit: ''
+ *                     - label: ACTIVE USERS
+ *                       value: 42
+ *                       unit: ''
+ *                     - label: AVG SCORE
+ *                       value: 78
+ *                       unit: '%'
+ *                     - label: CATEGORIES
+ *                       value: 12
+ *                       unit: ''
  *       500:
  *         description: Server error
  *         content:
