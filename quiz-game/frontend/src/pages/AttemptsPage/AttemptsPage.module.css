@@ -113,7 +113,7 @@
 
 .categoryItem.active {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--t1);
   border-color: var(--accent);
 }
 
@@ -121,6 +121,7 @@
   font-weight: 500;
   flex: 1;
   text-align: left;
+  color: var(--t1);
 }
 
 .attemptCount {
@@ -130,6 +131,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   margin-left: 0.5rem;
+  color: var(--t1);
 }
 
 .categoryItem.active .attemptCount {
@@ -184,6 +186,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: left;
+  color: var(--t1);
 }
 
 .attemptItem:hover {
@@ -193,7 +196,7 @@
 
 .attemptItem.active {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--t1);
   border-color: var(--accent);
 }
 
