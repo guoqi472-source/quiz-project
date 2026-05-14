@@ -227,8 +227,6 @@ The variation is implemented as a category selection in the quiz flow. On the pl
 
 # Data Model Design
 
-## Attempts Schema
-
 ## Category Schema
 Represents quiz categories used for categorised questions.
 
@@ -495,7 +493,6 @@ npm run dev
 
 | Team Member | Responsibility                                     |
 | ----------- | -------------------------------------------------- |
-| qguo0810    | Leaderboard, View past attempts, Integration vailidation and robustness testing |
 | fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Dark Mode Implementation |
 | yjia0065    | Authentication & Access Control subsystem: User model, JWT issuance, login/register/me endpoints (split by role), `requireAuth` / `requireAdmin` middleware, login & admin-register rate limiters, admin seed script, admin-only `GET /api/users`. Frontend `AuthContext`, `ProtectedRoute` / `PublicOnlyRoute`, role-based routing. Backend security hardening (env validation, environment-aware CORS, JSON error middleware, 10 kB body cap, JWT algorithm pinning, NoSQL-injection guards). Auth-page styling (LoginPage, RegisterPage, AdminLogin, AdminRegister modules), Navbar / Footer polish, default-theme attribute. |
 | ahan0946    | Taking a quiz (Score/answer model, Get/submit quiz endpoints, Quiz frontend component), Viewing immediate final score, Dashboard info endpoint |
