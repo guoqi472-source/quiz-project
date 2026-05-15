@@ -85,9 +85,8 @@ flowchart TD
     B --> C[Express Routes: Categories / Questions]
     C --> D[Middleware: Validation, Auth]
     D --> E[Controllers: Request Handling]
-    E --> F[Helpers: Backend Request Body Validation]
-    F --> G[Mongoose Data Models]
-    G --> H[(MongoDB Database)]
+    E --> F[Mongoose Data Models]
+    F --> G[(MongoDB Database)]
 ```
 
 
@@ -380,6 +379,26 @@ Endpoints reachable without an authentication token.
 | POST | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. |
 | GET | `/api/dashboard-info` | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. |
 
+
+| Method | Path                           | Purpose                          | Access     |
+| ------ | ------------------------------ | -------------------------------- | ---------- |
+| POST   | `/api/questions`               | Create a new question            | Admin Only |
+| GET    | `/api/questions`               | Get all questions                | Admin Only |
+| GET    | `/api/questions/category/{id}` | Get active questions by category | Both       |
+| PUT    | `/api/questions/{id}`          | Update a question                | Admin Only |
+| DELETE | `/api/questions/{id}`          | Delete a question                | Admin Only |
+| POST   | `/api/questions/bulk-import`   | Bulk import questions            | Admin Only |
+
+### Categories
+
+| Method | Path                           | Purpose                          | Access     |
+| ------ | ------------------------------ | -------------------------------- | ---------- |
+| POST   | `/api/categories`              | Create a new category            | Admin Only |
+| GET    | `/api/categories`              | Get all categories               | Both       |
+| PUT    | `/api/categories/{id}`         | Update category                  | Admin Only |
+| DELETE | `/api/categories/{id}`         | Delete category                  | Admin Only |
+
+
 ---
 
 
@@ -493,7 +512,7 @@ npm run dev
 
 | Team Member | Responsibility                                     |
 | ----------- | -------------------------------------------------- |
-| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Dark Mode Implementation |
+| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Theme Implementation - Details: [fosm5575 individual contribution report](https://github.sydney.edu.au/ahan0946/comp5347-a2/tree/main/quiz-game/docs/individual-reflections/fosm5575) |
 | yjia0065    | Authentication & Access Control subsystem: User model, JWT issuance, login/register/me endpoints (split by role), `requireAuth` / `requireAdmin` middleware, login & admin-register rate limiters, admin seed script, admin-only `GET /api/users`. Frontend `AuthContext`, `ProtectedRoute` / `PublicOnlyRoute`, role-based routing. Backend security hardening (env validation, environment-aware CORS, JSON error middleware, 10 kB body cap, JWT algorithm pinning, NoSQL-injection guards). Auth-page styling (LoginPage, RegisterPage, AdminLogin, AdminRegister modules), Navbar / Footer polish, default-theme attribute. |
 | ahan0946    | Taking a quiz (Score/answer model, Get/submit quiz endpoints, Quiz frontend component), Viewing immediate final score, Dashboard info endpoint |
 | qguo0810    | Leaderboard & Past Attempts subsystem: backend leaderboard and attempts routes/controllers, category-grouped attempt history, public overall/category leaderboard rankings with masked emails.|
