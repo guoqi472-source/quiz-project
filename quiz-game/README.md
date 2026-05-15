@@ -59,9 +59,8 @@ flowchart TD
     B --> C[Express Routes: Categories / Questions]
     C --> D[Middleware: Validation, Auth]
     D --> E[Controllers: Request Handling]
-    E --> F[Helpers: Backend Request Body Validation]
-    F --> G[Mongoose Data Models]
-    G --> H[(MongoDB Database)]
+    E --> F[Mongoose Data Models]
+    F --> G[(MongoDB Database)]
 ```
 
 
@@ -276,6 +275,26 @@ Represents quiz questions in the system.
 
                 <ADD API Overview Here>
 
+
+| Method | Path                           | Purpose                          | Access     |
+| ------ | ------------------------------ | -------------------------------- | ---------- |
+| POST   | `/api/questions`               | Create a new question            | Admin Only |
+| GET    | `/api/questions`               | Get all questions                | Admin Only |
+| GET    | `/api/questions/category/{id}` | Get active questions by category | Both       |
+| PUT    | `/api/questions/{id}`          | Update a question                | Admin Only |
+| DELETE | `/api/questions/{id}`          | Delete a question                | Admin Only |
+| POST   | `/api/questions/bulk-import`   | Bulk import questions            | Admin Only |
+
+### Categories
+
+| Method | Path                           | Purpose                          | Access     |
+| ------ | ------------------------------ | -------------------------------- | ---------- |
+| POST   | `/api/categories`              | Create a new category            | Admin Only |
+| GET    | `/api/categories`              | Get all categories               | Both       |
+| PUT    | `/api/categories/{id}`         | Update category                  | Admin Only |
+| DELETE | `/api/categories/{id}`         | Delete category                  | Admin Only |
+
+
 ---
 
 
@@ -373,7 +392,7 @@ npm run dev
 | Team Member | Responsibility                                     |
 | ----------- | -------------------------------------------------- |
 | Member 1    |            < YOUR RESPOSIBILITY>                   |
-| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Dark Mode Implementation |
+| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Theme Implementation |
 | Member 3    |            < YOUR RESPOSIBILITY>                   |
 | Member 4    |            < YOUR RESPOSIBILITY>                   |
 
