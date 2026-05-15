@@ -1,27 +1,37 @@
 # Single‑player Online Quiz Game 
 
-               <<< INSERT BRIEF PROJECT DESCRIPTION HERE >>>
-
----
-
 # Table of Contents
 
-               <<< ADD LATER >>>
-
+* [Project Overview](#project-overview)
+* [System Architecture](#system-architecture)
+* [Project Structure](#project-structure)
+* [Core Features](#core-features)
+* [Technology Stack](#technology-stack)
+* [Data Model Design](#data-model-design)
+* [API Design](#api-design)
+* [Authentication & Security](#authentication--security)
+* [Installation & Setup](#installation--setup)
+* [Environment Configuration](#environment-configuration)
+* [Running the Application](#running-the-application)
+* [API Documentation](#api-documentation)
+* [Team Responsibilities](#team-responsibilities)
 
 ---
 
 # Project Overview
 
-               <<< DESCRIBE PURPOSE OF APP HERE - USE the ASSIGNMENT SPECIFICATION  >>>
+This project is a single-player web-based quiz game built on the MERN stack (MongoDB, Express.js, React, Node.js). Visitors can register as a player, log in, choose a category, and play a fixed-length multiple-choice round whose questions are randomly drawn from that category's active question pool. After a round, players can review their past attempts and see how they rank against other players on the public leaderboard. Administrators sign in through a separate portal and manage the question bank, categories, and user list from a dedicated admin dashboard, including a bulk-import path for loading questions from JSON.
+
+The application implements the approved **Categorised Quizzes** variation: a player must pick a category before each round, and the round only contains questions from that category. This variation flows through the data model (the `Question` schema carries a category reference), the gameplay endpoints (quiz selection is scoped by category), and the player UI (category-selection step before the quiz starts).
 
 The application consists of four subsystems:
 
-1. Authentication System
+1. Authentication & Access Control System
 2. Player System
 3. Admin System
+4. Leaderboard & Past Attempts System
 
-RESTful API is used to connect frontend & backend, for requests and response.
+A RESTful API connects the React frontend and the Express backend, with every response wrapped in a consistent `{ success, data?, error? }` envelope.
 
 ---
 
@@ -45,11 +55,27 @@ end
 
 ## Frontend Architecture
 
-               <<< ADD Frontend Architecture HERE >>>
+The frontend is a React single-page application built with Vite. Top-level routing is configured via `react-router-dom`'s `createBrowserRouter` in `src/routes.jsx`, which groups routes by access tier (public-only, authenticated user, authenticated admin) using two route-guard components (`ProtectedRoute`, `PublicOnlyRoute`).
+
+Cross-cutting state is held in two React contexts:
+
+- **`AuthContext`** wraps the entire app and manages the session lifecycle. It holds `{ status, token, user }` in a `useReducer`, persists `{ token, user }` to `localStorage`, and calls `GET /api/auth/me` on every app mount to validate the stored token against the server. It exposes `login`, `register`, `adminLogin`, `adminRegister`, `logout`, plus convenience flags (`isAuthenticated`, `isAdmin`, `isLoading`) consumed via the `useAuth` hook.
+- **`ThemeContext`** provides dark/light mode state and a toggle, with the chosen theme written to the `data-theme` attribute on `<html>` so CSS custom properties in `index.css` swap palettes site-wide.
+
+Pages live under `src/pages/` (one directory per route, with the JSX file and its colocated `*.module.css`); shared UI lives under `src/components/`. Forms use `react-hook-form` with `zod` resolvers for client-side validation. Network calls go through a single `apiRequest` helper in `src/lib/api.js`, which attaches the Bearer token, parses the envelope, and surfaces error messages to the form layer. Toast notifications are emitted via a `ToastProvider`. The bulk-question-import flow is built on top of `@monaco-editor/react`.
 
 ## Backend Architecture
 
-               <<< ADD Backend Architecture HERE >>>
+The backend is an Express.js server organised in a layered structure:
+
+- **`models/`** — Mongoose schemas (`User`, `Category`, `Question`, `Attempts`, `Score`). Schema-level validation (required fields, lengths, enums, unique indexes) is the first line of defence; model methods like `User.toSafeJSON()` and `User.comparePassword()` keep sensitive shaping logic next to the data.
+- **`controllers/`** — request handlers for each resource. Controllers do input normalisation, call the model layer, and emit responses via the shared envelope helpers (`sendSuccess`, `sendError`) so every endpoint returns the same `{ success, data?, error? }` shape.
+- **`routes/`** — thin Express routers that wire URL paths to controllers and stack any necessary middleware (authentication, role check, rate limiter, feature flag).
+- **`middleware/`** — `auth.middleware.js` verifies the Bearer JWT (with pinned `HS256` algorithm) and refetches the user from MongoDB on every request, so a demoted admin or deleted user immediately loses access. `admin.middleware.js` enforces `role === 'admin'`. `error.middleware.js` translates body-parser errors and unhandled exceptions into envelope responses.
+- **`config/`** — `db.js` opens the Mongoose connection from `MONGO_URI`. `env.js` validates required environment variables (notably `JWT_SECRET`) at startup so the server refuses to run in an insecure state.
+- **`utils/response.js`** — the `sendSuccess` / `sendError` helpers used by every controller to keep the response envelope uniform.
+- **`scripts/`** — bootstrap utilities such as `seedAdmin.js` (creates the first administrator from environment variables) and `seedDefaultCategory.js` (ensures a fallback category exists).
+- **`server.js`** — application entry point. Validates the environment, connects to MongoDB, applies environment-aware CORS, mounts a 10 kB JSON body cap, registers each resource's routes under `/api/*`, mounts Swagger UI at `/api-docs` in non-production, and registers the global error handler last.
 
 ### Admin System Flow
 ```mermaid
@@ -113,23 +139,37 @@ flowchart TD
 
 ## Game Mechanics
 
-               <<< ADD GAME MECHANICS HERE >>>
+- Each quiz round consists of 10 multiple choice questions presented sequentially.
+- Each question has exactly 4 answer options, with only one correct answer.
+- Players select one answer per question and submit the entire quiz at the end of the round.
+- Each correct answer awards 1 point towards the final score, which is out of 10.
+- After submission, players see their total score.
+- Players can also review their past attempts after a round.
+- A public leaderboard ranks players by their average score across all attempts.
 
 ### Variation: Categorised Quiz Variation
 
 This application implements the **Categorised Quiz** variation.
 
-Users first select a category; only questions from that category are presented 
-The Question model consists of a category field.
+Users first select a category before starting a round. Only questions from that category are used to build the quiz, and each round is limited to 10 random active questions. The question data model includes a category reference so the quiz can be filtered by topic when the round is created.
 
 ### Variation Implementation
 
-          <<<   ADD SHORT DESCRIPTION OF HOW THE VARIATIONS WERE IMPLEMENTED {BUSINESS LOGIC ONLY, NOT CODING LOGIC}   >>>
+The variation is implemented as a category selection in the quiz flow. On the player side, the user must choose a category before the quiz can begin, and the interface will not start a round until that choice is made. On the backend, the quiz endpoint checks that the selected category exists, verifies there are at least 10 active questions available, and then randomly samples 10 active questions from that category to form the round. When the player submits answers, the selected category is sent back with the responses so the attempt is scored only against the questions drawn from that same category.
 
 
 ## Player Features
-
-               <<< ADD PLAYER FEATURES HERE >>>
+- Register a new player account with username, email, and password; auto-signed-in on success.
+- Sign in with email and password through a dedicated player login page (admin accounts are redirected to the admin portal).
+- Session persists across page reloads and is validated against the server on every mount.
+- Personal landing page (`/user`) once signed in, with a welcome panel and sign-out control.
+- Select a category before each round (Categorised Quiz variation).
+- Play a fixed-length 10-question multiple-choice round drawn randomly from the chosen category's active question pool.
+- See the final score and per-question outcome after submission.
+- Browse past attempts on a dedicated page.
+- View the public leaderboard from the home page or the standalone leaderboard route (no sign-in required).
+- Toggle between light and dark theme; the chosen theme persists across the session.
+- Client-side form validation (zod + react-hook-form) catches obvious input issues before the request is sent.
 
 ## Admin Features
 - Secure admin login interface.
@@ -186,8 +226,6 @@ The Question model consists of a category field.
 
 # Data Model Design
 
-## Attempts Schema
-
 ## Category Schema
 Represents quiz categories used for categorised questions.
 
@@ -239,7 +277,55 @@ Represents quiz questions in the system.
 
 ## Score Schema
 
+Represents a completed quiz attempt by a user. The schema stores the user, the selected category, the total number of questions shown, the final score, and a per-question answer breakdown.
+
+### Fields
+```json
+{
+  "user": "ObjectId (ref: User)",
+  "category": "ObjectId (ref: Category)",
+  "totalQuestions": "number",
+  "score": "number",
+  "answers": [
+    {
+      "question": "ObjectId (ref: Question)",
+      "selectedOptionIndex": "number",
+      "isCorrect": "boolean"
+    }
+  ],
+  "timestamps": true
+}
+```
+
+### Validation
+- `user` is required and must reference a valid User document.
+- `category` is required and must reference a valid Category document.
+- `totalQuestions` is required and must be at least 1.
+- `score` is required and cannot be negative.
+- `answers` is required and must be an array of answer records.
+- Each answer record must include a `question` reference, a `selectedOptionIndex` between 0 and 3, and an `isCorrect` boolean.
+
 ## User Schema
+Represents both player and admin accounts. A single collection with a `role` field rather than two collections keeps auth uniform.
+
+### Fields
+```json
+{
+  "username": "string",
+  "email": "string",
+  "password": "string (bcrypt hash, never returned)",
+  "role": "user | admin",
+  "timestamps": true
+}
+```
+
+### Validation
+- `username` is required, trimmed, 3–30 characters, and unique.
+- `email` is required, trimmed, lowercased, must match `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`, and unique.
+- `password` is required and must be at least 8 characters at registration time; it is hashed with bcrypt (cost 10) via a Mongoose `pre('save')` hook and is never stored or returned in plaintext.
+- `role` is an enum (`user` | `admin`) and defaults to `user`. Only the admin-seed script or an authenticated admin (via `POST /api/auth/admin/register`) can create an admin account.
+- Uniqueness on both `username` and `email` is enforced **twice**: an application-level duplicate check before `User.create`, and unique MongoDB indexes that catch any race that slips past the pre-check (translated back to a 409 via `err.code === 11000`).
+- `toSafeJSON()` returns `{ id, username, email, role }` only — the password field is stripped at the model layer so it cannot accidentally leak through any controller.
 
 ---
 
@@ -265,15 +351,33 @@ Represents quiz questions in the system.
 
 ## Admin APIs (Authenticated & role=admin)
 
-                <ADD API Overview Here>
+Endpoints requiring a valid Bearer JWT belonging to an account with `role=admin`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/auth/admin/register` | Create another admin account. Requires the caller to be an authenticated admin. Per-IP rate-limited to 20/hour and gated by the `ENABLE_ADMIN_REGISTRATION` feature flag (default: on in development, off in production). Does **not** return a JWT — the new admin signs in separately. |
+| GET | `/api/users` | List all users (password stripped via `toSafeJSON()`) for the admin dashboard's Users panel. |
 
 ## User APIs (Authenticated & role=user)
 
-                <ADD API Overview Here>
+Endpoints requiring a valid Bearer JWT. The endpoint below is available to both standard users and admins; admin-only and player-only endpoints are listed in their respective sections.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/auth/me` | Return the currently signed-in account from the bearer token. Used by `AuthContext` on every page load to refresh the cached user and to detect a revoked/expired/tampered token. |
+| GET | `/api/quiz/category/:id` | Get a quiz of 10 random active questions from the specified category. |
+| POST | `/api/quiz/submit` | Submit a completed quiz attempt. Request body includes the question IDs, the user's selected answers, and the category; the server scores the attempt, saves it to the database, and returns the attempt id, score, and total number of questions. |
 
 ## Public APIs (Unauthenticated)
 
-                <ADD API Overview Here>
+Endpoints reachable without an authentication token.
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new player account. Issues a JWT and returns the user so the frontend can sign them in immediately. |
+| POST | `/api/auth/login` | Player login. Returns a JWT plus the safe user object. Rejects admin accounts with 403 and a hint pointing at `/admin/login`. Per-IP rate-limited at 5 attempts per 15 minutes. |
+| POST | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. |
+| GET | `/api/dashboard-info` | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. |
 
 
 | Method | Path                           | Purpose                          | Access     |
@@ -300,14 +404,31 @@ Represents quiz questions in the system.
 
 # Authentication & Security
 
-        <<<   ADD BRIEF DESCRIPTION HERE    >>>
+The application uses **stateless JWT authentication** with a single `User` collection partitioned by a `role` field (`user` | `admin`). Access control is enforced at three layers so a bug in any one layer alone cannot grant unauthorised access:
+
+1. **Backend middleware** — `requireAuth` verifies the `Authorization: Bearer <token>` header, refetches the user from MongoDB on every request (so a demoted admin or deleted user loses access immediately, without waiting for token expiry), and attaches the live document to `req.user`. `requireAdmin` then enforces `req.user.role === 'admin'`. Routes that mutate state (categories, questions, users, admin registration) stack both.
+2. **Backend controllers** — login is split into role-specific endpoints (`/api/auth/login` for players, `/api/auth/admin/login` for admins). A user account hitting the admin endpoint or an admin hitting the user endpoint is rejected with 403 *before* a token is issued, so the role is enforced at the moment of authentication rather than only on subsequent requests.
+3. **Frontend route guards** — `ProtectedRoute` (with an optional `requireRole`) and `PublicOnlyRoute` wrap the route tree so unauthenticated users cannot reach `/user` or `/admin`, signed-in users cannot revisit the auth pages, and players cannot reach `/admin` even by typing the URL.
+
+`AuthContext` (React `useReducer` over `useEffect`) persists `{ token, user }` to `localStorage` and calls `GET /api/auth/me` on every app boot, so the server is always the source of truth for "who is signed in." Admin accounts are bootstrapped exclusively via a seed script (`backend/scripts/seedAdmin.js`); once at least one admin exists, additional admins can be created through `POST /api/auth/admin/register` while authenticated.
 
 * Zod is used for schema validation. * React Hook Form is used for form handling.
 * Middleware is used to handle input sanitization and request payload validation, to prevent malformed data.
-  
+
 ## Security Features
 
-        <<<   ADD FEATURE DESCRIPTION HERE    >>>
+- **Password storage.** Passwords are hashed with bcrypt (cost factor 10) in a Mongoose `pre('save')` hook with a unique per-user salt; the plaintext is never persisted. `comparePassword()` uses the constant-time `bcrypt.compare`, so login is timing-attack safe.
+- **JWT pinning.** Tokens are signed with HS256 and `jwt.verify` is called with an explicit `algorithms: ['HS256']` option, so a forged `alg: none` token is rejected even if a future `jsonwebtoken` release changes its defaults. The signed payload is minimal (`{ userId, role }`) — no email or PII leaks if a token is intercepted.
+- **Login rate limiting.** `express-rate-limit` allows 5 login attempts per IP per 15 minutes on both `/api/auth/login` and `/api/auth/admin/login`. A separate limiter caps `/api/auth/admin/register` at 20 attempts per IP per hour to bound a compromised admin session.
+- **Admin registration feature flag.** `POST /api/auth/admin/register` is gated by `ENABLE_ADMIN_REGISTRATION` (default: on in development, off in production). When disabled, the endpoint returns 403 and the frontend surfaces a hint pointing at the seed script.
+- **Input hardening on auth endpoints.** `typeof string` guards on both `email` and `password` in `loginWithRole` and `validateRegistrationInput` prevent NoSQL operator-injection payloads (`{"email": {"$ne": null}}`) from reaching the query. `email` is normalised (`trim().toLowerCase()`) before the duplicate check so `Foo@Bar.com` and `foo@bar.com` cannot create separate accounts.
+- **Account uniqueness double-enforced.** Application-level pre-check + MongoDB unique indexes on `username` and `email` + `err.code === 11000` catch on `User.create`, so two near-simultaneous registrations cannot create duplicates or overwrite an existing password.
+- **Startup environment validation.** `backend/config/env.js` refuses to start the server when `JWT_SECRET` is missing, still set to the `.env.example` placeholder, or shorter than 32 characters. The error message names the offending variable so misconfigurations fail loudly rather than silently running insecure.
+- **Environment-aware CORS.** Development allows any `http://localhost:*` / `http://127.0.0.1:*` origin (so teammates on alternate Vite ports keep working); production restricts strictly to `process.env.CLIENT_ORIGIN` and fails closed if that variable is not set.
+- **Request-body cap.** `express.json({ limit: '10kb' })` caps incoming JSON at 10 kB. The largest legitimate auth payload is well under 1 kB, so the cap leaves comfortable headroom while shutting down giant-payload DoS at the parser. A global error middleware translates the body-parser's `entity.too.large` into a clean 413 response in the project envelope.
+- **JSON error middleware.** Body-parser `SyntaxError`s become envelope `{ success: false, error: 'invalid JSON body' }` responses; other unhandled errors are logged server-side and surfaced as generic 500s. Stack traces and local file paths no longer reach clients.
+- **Defensive client-side token read.** `frontend/src/lib/getToken.js` wraps the `localStorage` read and `JSON.parse` in a try/catch so a corrupted entry returns `null` rather than throwing — the `/me`-failure path then routes the user cleanly back through `/login`.
+- **Auth chain refresh.** Because `requireAuth` refetches the user on every request rather than trusting only the JWT payload, deleting or demoting an account takes effect immediately without revoking outstanding tokens.
 
 ---
 
@@ -391,10 +512,10 @@ npm run dev
 
 | Team Member | Responsibility                                     |
 | ----------- | -------------------------------------------------- |
-| Member 1    |            < YOUR RESPOSIBILITY>                   |
-| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Theme Implementation |
-| Member 3    |            < YOUR RESPOSIBILITY>                   |
-| Member 4    |            < YOUR RESPOSIBILITY>                   |
+| fosm5575    | Admin Dashboard, Question CRUD, Bulk Import System, Theme Implementation - Details: [fosm5575 individual contribution report](https://github.sydney.edu.au/ahan0946/comp5347-a2/tree/main/quiz-game/docs/individual-reflections/fosm5575) |
+| yjia0065    | Authentication & Access Control subsystem: User model, JWT issuance, login/register/me endpoints (split by role), `requireAuth` / `requireAdmin` middleware, login & admin-register rate limiters, admin seed script, admin-only `GET /api/users`. Frontend `AuthContext`, `ProtectedRoute` / `PublicOnlyRoute`, role-based routing. Backend security hardening (env validation, environment-aware CORS, JSON error middleware, 10 kB body cap, JWT algorithm pinning, NoSQL-injection guards). Auth-page styling (LoginPage, RegisterPage, AdminLogin, AdminRegister modules), Navbar / Footer polish, default-theme attribute. |
+| ahan0946    | Taking a quiz (Score/answer model, Get/submit quiz endpoints, Quiz frontend component), Viewing immediate final score, Dashboard info endpoint |
+| qguo0810    | Leaderboard & Past Attempts subsystem: backend leaderboard and attempts routes/controllers, category-grouped attempt history, public overall/category leaderboard rankings with masked emails.|
 
 ---
 

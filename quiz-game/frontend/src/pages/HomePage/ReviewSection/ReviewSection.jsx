@@ -10,7 +10,7 @@ function ReviewSection() {
 			<div className={styles.reviewList}>
 				<div className={styles.card}>
 					<span>★★★★★</span>
-					<p>"Honestly the most fun I've had on a quiz site in years. The timer keeps me on my toes and the categories are far more varied than I expected. Perfect for a quick coffee-break round."</p>
+					<p>"Honestly the most fun I've had on a quiz site in years. Choosing a category before each round keeps the questions focused, and the topics are far more varied than I expected. Perfect for a relaxed trivia session."</p>
 					<h3>Priya N.</h3>
 				</div>
 				<div className={styles.card}>
