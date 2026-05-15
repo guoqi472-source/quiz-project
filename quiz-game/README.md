@@ -435,9 +435,9 @@ Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backen
 | ------ | ------------------------------ | -------------------------------- | ------------------ |
 | POST   | `/api/questions`               | Create a new question            | Admin Only         |
 | GET    | `/api/questions`               | Get all questions                | Admin Only         |
-| GET    | `/api/questions/category/{id}` | Get active questions by category | Authenticated User |
-| PUT    | `/api/questions/{id}`          | Update a question                | Admin Only         |
-| DELETE | `/api/questions/{id}`          | Delete a question                | Admin Only         |
+| GET    | `/api/questions/category/:id` | Get active questions by category | Authenticated User |
+| PUT    | `/api/questions/:id`          | Update a question                | Admin Only         |
+| DELETE | `/api/questions/:id`          | Delete a question                | Admin Only         |
 | POST   | `/api/questions/bulk-import`   | Bulk import questions            | Admin Only         |
 
 ### Categories
@@ -446,8 +446,8 @@ Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backen
 | ------ | ------------------------------ | -------------------------------- | ---------- |
 | POST   | `/api/categories`              | Create a new category            | Admin Only |
 | GET    | `/api/categories`              | Get all categories               | Public     |
-| PUT    | `/api/categories/{id}`         | Update category                  | Admin Only |
-| DELETE | `/api/categories/{id}`         | Delete category                  | Admin Only |
+| PUT    | `/api/categories/:id`         | Update category                  | Admin Only |
+| DELETE | `/api/categories/:id`         | Delete category                  | Admin Only |
 
 ### Quiz 
 
