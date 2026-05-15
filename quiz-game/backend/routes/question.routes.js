@@ -225,7 +225,7 @@ router.get('/', requireAuth, requireAdmin, getAllQuestions);
  *                   type: string
  *                   example: Internal server error
  */
-router.get('/category/:id', getQuestionsByCategory);
+router.get('/category/:id', requireAuth, getQuestionsByCategory);
 
 
 /**

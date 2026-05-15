@@ -1,20 +1,64 @@
 # Single‑player Online Quiz Game 
 
 # Table of Contents
+- [Single‑player Online Quiz Game](#singleplayer-online-quiz-game)
+- [Table of Contents](#table-of-contents)
+- [Project Overview](#project-overview)
+- [System Architecture](#system-architecture)
+  - [System Overview](#system-overview)
+  - [Frontend Architecture](#frontend-architecture)
+  - [Backend Architecture](#backend-architecture)
+    - [Admin System Flow](#admin-system-flow)
+  - [Project Structure](#project-structure)
+- [Core Features](#core-features)
+  - [Game Mechanics](#game-mechanics)
+    - [Variation: Categorised Quiz Variation](#variation-categorised-quiz-variation)
+    - [Variation Implementation](#variation-implementation)
+  - [Player Features](#player-features)
+  - [Admin Features](#admin-features)
+- [Technology Stack](#technology-stack)
+  - [Frontend](#frontend)
+  - [Backend](#backend)
+- [Data Model Design](#data-model-design)
+  - [Category Schema](#category-schema)
+    - [Fields](#fields)
+    - [Validation](#validation)
+  - [Question Schema](#question-schema)
+    - [Fields](#fields-1)
+    - [Bulk Import](#bulk-import)
+    - [Validation](#validation-1)
+  - [Score Schema](#score-schema)
+    - [Fields](#fields-2)
+    - [Validation](#validation-2)
+  - [User Schema](#user-schema)
+    - [Fields](#fields-3)
+    - [Validation](#validation-3)
+- [API Design](#api-design)
+  - [Success Response](#success-response)
+  - [Error Response](#error-response)
+  - [API Access Control](#api-access-control)
+    - [Dashboard Information](#dashboard-information)
+    - [AUTH](#auth)
+    - [Users](#users)
+    - [Questions](#questions)
+    - [Categories](#categories)
+    - [Quiz](#quiz)
+- [Authentication \& Security](#authentication--security)
+  - [Security Features](#security-features)
+- [Installation \& Setup](#installation--setup)
+  - [Clone Repository](#clone-repository)
+  - [Install Dependencies](#install-dependencies)
+    - [Frontend](#frontend-1)
+    - [Backend](#backend-1)
+- [Environment Configuration](#environment-configuration)
+  - [Backend](#backend-2)
+  - [Frontend](#frontend-2)
+- [Running the Application](#running-the-application)
+  - [Backend](#backend-3)
+  - [Frontend](#frontend-3)
+- [Team Responsibilities](#team-responsibilities)
+- [Authors](#authors)
 
-* [Project Overview](#project-overview)
-* [System Architecture](#system-architecture)
-* [Project Structure](#project-structure)
-* [Core Features](#core-features)
-* [Technology Stack](#technology-stack)
-* [Data Model Design](#data-model-design)
-* [API Design](#api-design)
-* [Authentication & Security](#authentication--security)
-* [Installation & Setup](#installation--setup)
-* [Environment Configuration](#environment-configuration)
-* [Running the Application](#running-the-application)
-* [API Documentation](#api-documentation)
-* [Team Responsibilities](#team-responsibilities)
 
 ---
 
@@ -331,6 +375,10 @@ Represents both player and admin accounts. A single collection with a `role` fie
 
 # API Design
 
+Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backend server is running.
+
+--- 
+
 ## Success Response
 
 ```json
@@ -349,54 +397,64 @@ Represents both player and admin accounts. A single collection with a `role` fie
 }
 ```
 
-## Admin APIs (Authenticated & role=admin)
-
-Endpoints requiring a valid Bearer JWT belonging to an account with `role=admin`.
-
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/api/auth/admin/register` | Create another admin account. Requires the caller to be an authenticated admin. Per-IP rate-limited to 20/hour and gated by the `ENABLE_ADMIN_REGISTRATION` feature flag (default: on in development, off in production). Does **not** return a JWT — the new admin signs in separately. |
-| GET | `/api/users` | List all users (password stripped via `toSafeJSON()`) for the admin dashboard's Users panel. |
-
-## User APIs (Authenticated & role=user)
-
-Endpoints requiring a valid Bearer JWT. The endpoint below is available to both standard users and admins; admin-only and player-only endpoints are listed in their respective sections.
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/auth/me` | Return the currently signed-in account from the bearer token. Used by `AuthContext` on every page load to refresh the cached user and to detect a revoked/expired/tampered token. |
-| GET | `/api/quiz/category/:id` | Get a quiz of 10 random active questions from the specified category. |
-| POST | `/api/quiz/submit` | Submit a completed quiz attempt. Request body includes the question IDs, the user's selected answers, and the category; the server scores the attempt, saves it to the database, and returns the attempt id, score, and total number of questions. |
-
-## Public APIs (Unauthenticated)
-
-Endpoints reachable without an authentication token.
-
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new player account. Issues a JWT and returns the user so the frontend can sign them in immediately. |
-| POST | `/api/auth/login` | Player login. Returns a JWT plus the safe user object. Rejects admin accounts with 403 and a hint pointing at `/admin/login`. Per-IP rate-limited at 5 attempts per 15 minutes. |
-| POST | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. |
-| GET | `/api/dashboard-info` | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. |
+---
 
 
-| Method | Path                           | Purpose                          | Access     |
-| ------ | ------------------------------ | -------------------------------- | ---------- |
-| POST   | `/api/questions`               | Create a new question            | Admin Only |
-| GET    | `/api/questions`               | Get all questions                | Admin Only |
-| GET    | `/api/questions/category/{id}` | Get active questions by category | Both       |
-| PUT    | `/api/questions/{id}`          | Update a question                | Admin Only |
-| DELETE | `/api/questions/{id}`          | Delete a question                | Admin Only |
-| POST   | `/api/questions/bulk-import`   | Bulk import questions            | Admin Only |
+## API Access Control
+
+**Access Labels**
+1. **Public:** Endpoints reachable without an authentication token.
+2. **Admin Only:** Endpoints requiring a valid Bearer JWT belonging to an account with `role=admin`.
+3. **Authenticated User:** Endpoints requiring a valid Bearer JWT. 
+
+### Dashboard Information
+
+| Method | Path                    | Purpose                          | Access     |
+| ------ | ----------------------- | -------------------------------- | ---------- |
+| GET    | `/api/dashboard-info`   | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. | Public |
+
+### AUTH
+
+| Method | Path                    | Purpose                          | Access     |
+| ------ | ----------------------- | -------------------------------- | ---------- |
+| POST   | `/api/auth/register`    | Register a new player account. Issues a JWT and returns the user so the frontend can sign them in immediately. | Public |
+| POST   | `/api/auth/login`       | Player login. Returns a JWT plus the safe user object. Rejects admin accounts with 403 and a hint pointing at `/admin/login`. Per-IP rate-limited at 5 attempts per 15 minutes. |  Public |
+| POST   | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. | Public  |
+| GET | `/api/auth/me` | Return the currently signed-in account from the bearer token. Used by `AuthContext` on every page load to refresh the cached user and to detect a revoked/expired/tampered token. | Authenticated User |
+| POST | `/api/auth/admin/register` | Create another admin account. Requires the caller to be an authenticated admin. Per-IP rate-limited to 20/hour and gated by the `ENABLE_ADMIN_REGISTRATION` feature flag (default: on in development, off in production). Does **not** return a JWT — the new admin signs in separately. | Admin Only |
+
+### Users
+
+| Method | Path         | Purpose                          | Access     |
+| ------ | ------------ | -------------------------------- | ---------- |
+| GET    | `/api/users` | List all users (password stripped via `toSafeJSON()`) for the admin dashboard's Users panel. | Admin Only |
+
+### Questions
+
+| Method | Path                           | Purpose                          | Access             |
+| ------ | ------------------------------ | -------------------------------- | ------------------ |
+| POST   | `/api/questions`               | Create a new question            | Admin Only         |
+| GET    | `/api/questions`               | Get all questions                | Admin Only         |
+| GET    | `/api/questions/category/{id}` | Get active questions by category | Authenticated User |
+| PUT    | `/api/questions/{id}`          | Update a question                | Admin Only         |
+| DELETE | `/api/questions/{id}`          | Delete a question                | Admin Only         |
+| POST   | `/api/questions/bulk-import`   | Bulk import questions            | Admin Only         |
 
 ### Categories
 
 | Method | Path                           | Purpose                          | Access     |
 | ------ | ------------------------------ | -------------------------------- | ---------- |
 | POST   | `/api/categories`              | Create a new category            | Admin Only |
-| GET    | `/api/categories`              | Get all categories               | Both       |
+| GET    | `/api/categories`              | Get all categories               | Public     |
 | PUT    | `/api/categories/{id}`         | Update category                  | Admin Only |
 | DELETE | `/api/categories/{id}`         | Delete category                  | Admin Only |
+
+### Quiz 
+
+| Method | Path                           | Purpose                          | Access     |
+| ------ | ------------------------------ | -------------------------------- | ---------- |
+| GET    | `/api/quiz/category/:id`       | Get a quiz of 10 random active questions from the specified category. | Authenticated User |
+| POST   | `/api/quiz/submit`             | Submit a completed quiz attempt. Request body includes the question IDs, the user's selected answers, and the category; the server scores the attempt, saves it to the database, and returns the attempt id, score, and total number of questions. | Authenticated User |
 
 
 ---
@@ -499,12 +557,6 @@ cd frontend
 npm run dev
 ```
 
----
-
-
-# API Documentation
-
-* Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backend server is running.
 
 ---
 
