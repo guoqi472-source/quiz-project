@@ -1,6 +1,36 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700;9..144,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
 
-:root[data-theme="dark"] {
+:root { 
+  --nav-height: 68px;
+  --danger-rgb: 239, 68, 68;
+  --danger: #ef4444;
+  font-family:'Times New Roman', Times, serif;
+
+  --bg:#060C18;                                                 /* Main app background */
+  --surface:#0D1425;                                            /* Background for cards, panels, sidebar */
+  --raised:#141D30;                                             /* Used for hover states, active elements, modals */
+  --border:#1E2D48;                                             /* Used for card outlines, dividers and input borders */
+  --accent:#38BDF8;                                             /* Used for buttons, links, active states and highlights */
+  --accent-dim:#0EA5E9;                                         /* Used for button hover, highlights */
+  --accent-rgb: 56,189,248;                                       /* Used for transparent effects like glows and shadows */
+  --t1:#E0F2FE;                                                 /* Used for main texts, headings */
+  --t2:#7BA8C4;                                                 /* Used for secondary texts, descriptions and labels */
+  --t3:#3A6080;                                                 /* Used for disabled text, placeholders */
+  --font-display: 'Plus Jakarta Sans', sans-serif;     /* Used for headings like h1, h2 */
+  --font-body: 'Plus Jakarta Sans', sans-serif;        /* Used for p, texts, labels */
+  --cta-text:#060C18;                                           /* Used for text inside buttons */
+}
+
+:root[data-palette="azure"][data-theme="dark"] {
   --bg:#060C18;                                     /* Main app background */
   --surface:#0D1425;                                /* Background for cards, panels, sidebar */
   --raised:#141D30;                                 /* Used for hover states, active elements, modals */
@@ -14,13 +44,9 @@
   --font-display: 'DM Sans', 'Plus Jakarta Sans', sans-serif;     /* Used for headings like h1, h2 */
   --font-body: 'DM Sans', 'Plus Jakarta Sans', sans-serif;        /* Used for p, texts, labels */
   --cta-text:#060C18;                               /* Used for text inside buttons */
-  --danger: #ef4444;
-  --danger-rgb: 239, 68, 68;
-
-  --nav-height: 68px;
 }
 
-[data-theme="light"]{ 
+:root[data-palette="azure"][data-theme="light"]{ 
   --bg:#F0F8FF;
   --surface:#FFFFFF;
   --raised:#E0F2FE;
@@ -34,16 +60,144 @@
   --font-display: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
   --font-body: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
   --cta-text:#FFFFFF;
-  --danger: #ef4444;
-  --danger-rgb: 239, 68, 68;
-
-  --nav-height: 68px;
 }
+
+[data-palette="emerald"][data-theme="dark"]  { 
+  --bg:#070E09;
+  --surface:#0E1810;
+  --raised:#162018;
+  --border:#243428;
+  --accent:#4ADE80;
+  --accent-dim:#22C55E;
+  --accent-rgb:74,222,128;
+  --t1:#ECFDF5;
+  --t2:#72997E;
+  --t3:#3A5540;
+  --font-display:'DM Serif Display',serif;
+  --font-body:'Outfit',sans-serif;
+  --cta-text:#070E09; 
+}
+
+[data-palette="emerald"][data-theme="light"] { 
+  --bg:#F0FAF4;
+  --surface:#FFFFFF;
+  --raised:#DCFCE7;
+  --border:#BBF7D0;
+  --accent:#16A34A;
+  --accent-dim:#15803D;
+  --accent-rgb:22,163,74;
+  --t1:#052E16;
+  --t2:#3D7050;
+  --t3:#86B898;
+  --font-display:'DM Serif Display',serif;
+  --font-body:'Outfit',sans-serif;
+  --cta-text:#FFFFFF; 
+}
+
+[data-palette="acid"][data-theme="dark"]  { 
+  --bg:#0D0D0F;
+  --surface:#141417;
+  --raised:#1C1C21;
+  --border:#2A2A32;
+  --accent:#C8F135;
+  --accent-dim:#9DB82A;
+  --accent-rgb:200,241,53;
+  --t1:#F0EEE8;
+  --t2:#8A8896;
+  --t3:#4A4A58;
+  --font-display:'Syne',sans-serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --cta-text:#0D0D0F; 
+}
+
+[data-palette="acid"][data-theme="light"] { 
+  --bg:#F5F4F0;
+  --surface:#FFFFFF;
+  --raised:#EEECEA;
+  --border:#DDDBD6;
+  --accent:#7AAF00;
+  --accent-dim:#5A8800;
+  --accent-rgb:122,175,0;
+  --t1:#0D0D0F;
+  --t2:#5A5868;
+  --t3:#A0A0AA;
+  --font-display:'Syne',sans-serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --cta-text:#FFFFFF; 
+}
+
+[data-palette="royal"][data-theme="dark"]  { 
+  --bg:#0A0812;
+  --surface:#110F1C;
+  --raised:#1A1728;
+  --border:#2D2940;
+  --accent:#A78BFA;
+  --accent-dim:#7C5CDD;
+  --accent-rgb:167,139,250;
+  --t1:#EDE9FF;
+  --t2:#8B87A8;
+  --t3:#4A4760;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --cta-text:#0A0812;
+}
+
+[data-palette="royal"][data-theme="light"] { 
+  --bg:#F4F2FF;
+  --surface:#FFFFFF;
+  --raised:#ECEAFF;
+  --border:#D8D4F5;
+  --accent:#6D28D9;
+  --accent-dim:#5B21B6;
+  --accent-rgb:109,40,217;
+  --t1:#1A1030;
+  --t2:#6B6480;
+  --t3:#A09AB8;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Instrument Sans',sans-serif;
+  --cta-text:#FFFFFF; 
+}
+
+[data-palette="crimson"][data-theme="dark"]  { 
+  --bg:#100A0C;
+  --surface:#1A1014;
+  --raised:#261520;
+  --border:#3D2030;
+  --accent:#FB7185;
+  --accent-dim:#E11D48;
+  --accent-rgb:251,113,133;
+  --t1:#FFE8EE;
+  --t2:#A07888;
+  --t3:#5A3848;
+  --font-display:'Fraunces',serif;
+  --font-body:'Crimson Pro',serif;
+  --cta-text:#100A0C;
+}
+
+[data-palette="crimson"][data-theme="light"] { 
+  --bg:#FFF5F7;
+  --surface:#FFFFFF;
+  --raised:#FFE8EE;
+  --border:#FFB8C8;
+  --accent:#E11D48;
+  --accent-dim:#BE123C;
+  --accent-rgb:225,29,72;
+  --t1:#1A0810;
+  --t2:#884060;
+  --t3:#C090A0;
+  --font-display:'Fraunces',serif;
+  --font-body:'Crimson Pro',serif;
+  --cta-text:#FFFFFF;
+}
+
 
 body{
   font-family:var(--font-body);
   background: var(--bg);
   color: var(--t1);
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
 }
 
 * {

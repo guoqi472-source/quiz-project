@@ -14,7 +14,7 @@ export default function AppShell({
   children,
 }) {
   const navigate = useNavigate()
-  const { isAuthenticated, isAdmin, isLoading, logout, user } = useAuth()
+  const { isAuthenticated, isLoading, logout, user } = useAuth()
 
   function handleLogout() {
     logout()

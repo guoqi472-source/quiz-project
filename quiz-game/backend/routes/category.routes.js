@@ -34,7 +34,7 @@ const {
  *                 type: string
  *                 example: Science
  *     responses:
- *       200:
+ *       201:
  *         description: Category created successfully
  *         content:
  *           application/json:
@@ -53,6 +53,19 @@ const {
  *                       type: string
  *                     isDefault:
  *                       type: boolean
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: categoryName is required
  *       500:
  *         description: Server error
  *         content:
@@ -86,6 +99,7 @@ router.post('/', requireAuth, requireAdmin, createCategory);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: array
  *                   items:
@@ -156,6 +170,7 @@ router.get('/', getAllCategories);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: object
  *                   properties:
@@ -165,6 +180,19 @@ router.get('/', getAllCategories);
  *                       type: string
  *                     isDefault:
  *                       type: boolean
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: categoryName is required
  * 
  *       500:
  *         description: Server error
@@ -208,6 +236,7 @@ router.put('/:id', requireAuth, requireAdmin, updateCategory);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: object
  *                   properties:
