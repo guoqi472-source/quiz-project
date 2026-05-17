@@ -289,7 +289,8 @@ On the admin side, the admin can perform CRUD operations on the frontend through
 # Data Model Design
 
 ## Attempts Schema
-Represents an individual answered question attempt by a user. Each document links the user, question, and category, then stores the user's selected answer, the correct answer, whether the answer was correct, and the score awarded for that question-level attempt.
+
+Represents a single answered-question attempt by a user. This schema links the user, the answered question, and its category, then stores both the user's answer and the correct answer so the application can later review whether the user answered correctly.
 
 ### Fields
 ```json
@@ -516,11 +517,20 @@ Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backen
 
 ### Attempts
 
->                         ADD HERE
+| Method | Path                                  | Purpose                          | Access             |
+| ------ | ------------------------------------- | -------------------------------- | ------------------ |
+| GET    | `/api/attempts/all`                   | Get all quiz attempts for the current user, grouped by category for the attempts-history page. | Authenticated User |
+| GET    | `/api/attempts/category/:categoryId`  | Get the current user's attempts for a specific category. | Authenticated User |
+| GET    | `/api/attempts/stats`                 | Get aggregate attempt statistics for the current user, optionally filtered by `?categoryId=...`. | Authenticated User |
+| GET    | `/api/attempts/:attemptId`            | Get one attempt's detailed review data. The backend verifies that the attempt belongs to the authenticated user before returning it. | Authenticated User |
 
 ### Leaderboard
 
->                         ADD HERE
+| Method | Path                                           | Purpose                          | Access |
+| ------ | ---------------------------------------------- | -------------------------------- | ------ |
+| GET    | `/api/leaderboard`                             | Get all categories available for leaderboard filtering. | Public |
+| GET    | `/api/leaderboard/rankings/overall`            | Get the public overall leaderboard by summing each user's best score per category. Emails are masked before being returned. | Public |
+| GET    | `/api/leaderboard/rankings/category/:categoryId` | Get the public leaderboard for a specific category, showing each user's best score and total attempts in that category. Emails are masked before being returned. | Public |
 
 ---
 
