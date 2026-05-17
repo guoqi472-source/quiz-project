@@ -30,7 +30,7 @@
   --cta-text:#060C18;                                           /* Used for text inside buttons */
 }
 
-:root[data-palette="ocean"][data-theme="dark"] {
+:root[data-palette="azure"][data-theme="dark"] {
   --bg:#060C18;                                     /* Main app background */
   --surface:#0D1425;                                /* Background for cards, panels, sidebar */
   --raised:#141D30;                                 /* Used for hover states, active elements, modals */
@@ -46,7 +46,7 @@
   --cta-text:#060C18;                               /* Used for text inside buttons */
 }
 
-:root[data-palette="ocean"][data-theme="light"]{ 
+:root[data-palette="azure"][data-theme="light"]{ 
   --bg:#F0F8FF;
   --surface:#FFFFFF;
   --raised:#E0F2FE;
@@ -62,7 +62,7 @@
   --cta-text:#FFFFFF;
 }
 
-[data-palette="forest"][data-theme="dark"]  { 
+[data-palette="emerald"][data-theme="dark"]  { 
   --bg:#070E09;
   --surface:#0E1810;
   --raised:#162018;
@@ -78,7 +78,7 @@
   --cta-text:#070E09; 
 }
 
-[data-palette="forest"][data-theme="light"] { 
+[data-palette="emerald"][data-theme="light"] { 
   --bg:#F0FAF4;
   --surface:#FFFFFF;
   --raised:#DCFCE7;
@@ -94,7 +94,7 @@
   --cta-text:#FFFFFF; 
 }
 
-[data-palette="neon"][data-theme="dark"]  { 
+[data-palette="acid"][data-theme="dark"]  { 
   --bg:#0D0D0F;
   --surface:#141417;
   --raised:#1C1C21;
@@ -110,7 +110,7 @@
   --cta-text:#0D0D0F; 
 }
 
-[data-palette="neon"][data-theme="light"] { 
+[data-palette="acid"][data-theme="light"] { 
   --bg:#F5F4F0;
   --surface:#FFFFFF;
   --raised:#EEECEA;
@@ -158,7 +158,7 @@
   --cta-text:#FFFFFF; 
 }
 
-[data-palette="rose"][data-theme="dark"]  { 
+[data-palette="crimson"][data-theme="dark"]  { 
   --bg:#100A0C;
   --surface:#1A1014;
   --raised:#261520;
@@ -174,7 +174,7 @@
   --cta-text:#100A0C;
 }
 
-[data-palette="rose"][data-theme="light"] { 
+[data-palette="crimson"][data-theme="light"] { 
   --bg:#FFF5F7;
   --surface:#FFFFFF;
   --raised:#FFE8EE;

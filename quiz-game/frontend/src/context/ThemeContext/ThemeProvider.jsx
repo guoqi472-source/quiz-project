@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import ThemeContext from "./ThemeContext";
 
-const PALETTES = ['ocean', 'forest', 'royal', 'neon', 'rose'];
+const PALETTES = ['AZURE', 'EMERALD', 'ROYAL', 'ACID', 'CRIMSON'];
 
 export function ThemeProvider({ children }) {
   
 const [palette, setPalette] = useState(() => {
   const saved = localStorage.getItem("palette");
-  return saved && PALETTES.includes(saved) ? saved : "ocean";
+  const normalised = saved?.toUpperCase();
+  return PALETTES.includes(normalised) ? normalised : "AZURE";
 });
 const [theme, setTheme] = useState( () => localStorage.getItem("theme") || "dark" );
 
@@ -17,7 +18,7 @@ const [theme, setTheme] = useState( () => localStorage.getItem("theme") || "dark
   }, [theme]);
 
    useEffect(() => {
-    document.documentElement.setAttribute("data-palette", palette);
+    document.documentElement.setAttribute("data-palette", palette.toLowerCase());
     localStorage.setItem("palette", palette);
   }, [palette]);
 
@@ -26,7 +27,8 @@ const [theme, setTheme] = useState( () => localStorage.getItem("theme") || "dark
   }
 
   function switchPalette(val) {
-    if (PALETTES.includes(val)) setPalette(val);
+    const normalised = val.toUpperCase();
+    if (PALETTES.includes(normalised)) setPalette(normalised);
   };
 
   return (
