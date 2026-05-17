@@ -288,38 +288,6 @@ On the admin side, the admin can perform CRUD operations on the frontend through
 
 # Data Model Design
 
-## Attempts Schema
-
-Represents a single answered-question attempt by a user. This schema links the user, the answered question, and its category, then stores both the user's answer and the correct answer so the application can later review whether the user answered correctly.
-
-### Fields
-```json
-{
-  "user": "ObjectId (ref: User)",
-  "question": "ObjectId (ref: Question)",
-  "category": "ObjectId (ref: Category)",
-  "userAnswer": "string",
-  "correctAnswer": "string",
-  "isCorrect": "boolean",
-  "score": "number",
-  "timestamps": true
-}
-```
-
-### Validation
-- `user` is required and must reference the user who made the attempt.
-- `question` is required and must reference the question being answered.
-- `category` is required and must reference the category that the question belongs to.
-- `userAnswer` is a required trimmed string containing the answer selected by the user.
-- `correctAnswer` is a required trimmed string containing the correct answer for comparison and review.
-- `isCorrect` is required and records whether `userAnswer` matched `correctAnswer`.
-- `score` defaults to `0` and can be used to store the points awarded for the attempt.
-
-### Query Helpers
-- `getUserAttempts(userId)` fetches all attempts for a user, populates the related question and category, and sorts newest attempts first.
-- `getAttemptsByCategory(userId, categoryId)` fetches a user's attempts for one category.
-- `getAttemptStats(userId, categoryId)` aggregates total attempts, correct attempts, and total score, optionally scoped to a category.
-
 ## Category Schema
 Represents quiz categories used for categorised questions.
 
@@ -425,7 +393,35 @@ Represents both player and admin accounts. A single collection with a `role` fie
 
 ## Attempts Schema 
 
->                         ADD HERE
+Represents a single answered-question attempt by a user. This schema links the user, the answered question, and its category, then stores both the user's answer and the correct answer so the application can later review whether the user answered correctly.
+
+### Fields
+```json
+{
+  "user": "ObjectId (ref: User)",
+  "question": "ObjectId (ref: Question)",
+  "category": "ObjectId (ref: Category)",
+  "userAnswer": "string",
+  "correctAnswer": "string",
+  "isCorrect": "boolean",
+  "score": "number",
+  "timestamps": true
+}
+```
+
+### Validation
+- `user` is required and must reference the user who made the attempt.
+- `question` is required and must reference the question being answered.
+- `category` is required and must reference the category that the question belongs to.
+- `userAnswer` is a required trimmed string containing the answer selected by the user.
+- `correctAnswer` is a required trimmed string containing the correct answer for comparison and review.
+- `isCorrect` is required and records whether `userAnswer` matched `correctAnswer`.
+- `score` defaults to `0` and can be used to store the points awarded for the attempt.
+
+### Query Helpers
+- `getUserAttempts(userId)` fetches all attempts for a user, populates the related question and category, and sorts newest attempts first.
+- `getAttemptsByCategory(userId, categoryId)` fetches a user's attempts for one category.
+- `getAttemptStats(userId, categoryId)` aggregates total attempts, correct attempts, and total score, optionally scoped to a category.               ADD HERE
 
 
 ---  
