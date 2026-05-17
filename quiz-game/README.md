@@ -227,6 +227,37 @@ The variation is implemented as a category selection in the quiz flow. On the pl
 
 # Data Model Design
 
+## Attempts Schema
+Represents an individual answered question attempt by a user. Each document links the user, question, and category, then stores the user's selected answer, the correct answer, whether the answer was correct, and the score awarded for that question-level attempt.
+
+### Fields
+```json
+{
+  "user": "ObjectId (ref: User)",
+  "question": "ObjectId (ref: Question)",
+  "category": "ObjectId (ref: Category)",
+  "userAnswer": "string",
+  "correctAnswer": "string",
+  "isCorrect": "boolean",
+  "score": "number",
+  "timestamps": true
+}
+```
+
+### Validation
+- `user` is required and must reference the user who made the attempt.
+- `question` is required and must reference the question being answered.
+- `category` is required and must reference the category that the question belongs to.
+- `userAnswer` is a required trimmed string containing the answer selected by the user.
+- `correctAnswer` is a required trimmed string containing the correct answer for comparison and review.
+- `isCorrect` is required and records whether `userAnswer` matched `correctAnswer`.
+- `score` defaults to `0` and can be used to store the points awarded for the attempt.
+
+### Query Helpers
+- `getUserAttempts(userId)` fetches all attempts for a user, populates the related question and category, and sorts newest attempts first.
+- `getAttemptsByCategory(userId, categoryId)` fetches a user's attempts for one category.
+- `getAttemptStats(userId, categoryId)` aggregates total attempts, correct attempts, and total score, optionally scoped to a category.
+
 ## Category Schema
 Represents quiz categories used for categorised questions.
 
@@ -368,6 +399,10 @@ Endpoints requiring a valid Bearer JWT. The endpoint below is available to both 
 | GET | `/api/auth/me` | Return the currently signed-in account from the bearer token. Used by `AuthContext` on every page load to refresh the cached user and to detect a revoked/expired/tampered token. |
 | GET | `/api/quiz/category/:id` | Get a quiz of 10 random active questions from the specified category. |
 | POST | `/api/quiz/submit` | Submit a completed quiz attempt. Request body includes the question IDs, the user's selected answers, and the category; the server scores the attempt, saves it to the database, and returns the attempt id, score, and total number of questions. |
+| GET | `/api/attempts/all` | Return the current user's past quiz attempts grouped by category. Requires a valid Bearer token so users can only access their own attempt history. |
+| GET | `/api/attempts/category/:categoryId` | Return the current user's past attempts for one category. Used by the attempts-history page to filter review data by the selected category. |
+| GET | `/api/attempts/stats` | Return aggregate attempt statistics for the current user, optionally filtered with `?categoryId=...`. |
+| GET | `/api/attempts/:attemptId` | Return detailed data for one attempt, including populated question details. The controller verifies the attempt belongs to the authenticated user before returning it. |
 
 ## Public APIs (Unauthenticated)
 
@@ -379,6 +414,9 @@ Endpoints reachable without an authentication token.
 | POST | `/api/auth/login` | Player login. Returns a JWT plus the safe user object. Rejects admin accounts with 403 and a hint pointing at `/admin/login`. Per-IP rate-limited at 5 attempts per 15 minutes. |
 | POST | `/api/auth/admin/login` | Admin login. Returns a JWT plus the safe user object. Rejects player accounts with 403. Per-IP rate-limited at 5 attempts per 15 minutes. |
 | GET | `/api/dashboard-info` | Returns aggregated stats for the admin and homepage dashboards: total questions, total categories, total users, average scores. |
+| GET | `/api/leaderboard` | Return all quiz categories for the leaderboard category selector. Public because leaderboard browsing does not expose private attempt details. |
+| GET | `/api/leaderboard/rankings/overall` | Return the public overall leaderboard by summing each user's best score per category. User emails are masked before being returned. |
+| GET | `/api/leaderboard/rankings/category/:categoryId` | Return the public leaderboard for one category, showing each user's best score and total attempts in that category. User emails are masked before being returned. |
 
 ---
 
