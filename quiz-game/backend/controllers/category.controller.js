@@ -1,6 +1,8 @@
 // backend/controllers/category.controller.js
-
+const validate = require("../utils/validate");
+const { sendSuccess, sendError } = require('../utils/response');
 const Category = require('../models/Category');
+const { createCategorySchema, updateCategorySchema } = require("../validators/category.validator");
 
 /**
  * Create a new category
@@ -9,13 +11,18 @@ const Category = require('../models/Category');
  */
 const createCategory = async (req, res) => {
   try {
-    const { categoryName } = req.body;
+    const validation = validate(createCategorySchema, req.body);
+
+    if (!validation.success) { return sendError(res, 400, validation.error); }
+
+    const { categoryName } = validation.data;
+
     const category = await Category.createCategory({ categoryName });
     
-    return res.status(200).json({ success: true, data: category });
+    return sendSuccess(res, category, 201);
 
   } catch(error) {
-    return res.status(500).json({ success: false, error: error.message });
+    return sendError(res, 500, error.message);
   }
 }
 
@@ -27,9 +34,9 @@ const createCategory = async (req, res) => {
 const getAllCategories = async (req, res) => {
   try {
     const categories = await Category.getAllCategories();
-    return res.status(200).json({ success: true, data: categories });
-  } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
+    return sendSuccess(res, categories, 200);
+  } catch (error) { 
+    return sendError(res, 500, error.message);
   }
 };
 
@@ -40,13 +47,18 @@ const getAllCategories = async (req, res) => {
  */
 const updateCategory = async (req, res) => {
   try {
-    const { categoryName } = req.body;
+    const validation = validate(updateCategorySchema, req.body);
+
+    if (!validation.success) { return sendError(res, 400, validation.error); }
+
+    const { categoryName } = validation.data;
+
     const category = await Category.updateCategoryName( req.params.id, { categoryName } );
 
-    return res.status(200).json({ success: true, data: category }); 
+    return sendSuccess(res, category, 200);
 
   } catch (error) {
-    return res.status(500).json({ success: false, error: error.message });
+    return sendError(res, 500, error.message);
   }
 };
 
@@ -60,9 +72,9 @@ const deleteCategory = async (req, res) => {
     const id = req.params.id;
     const category = await Category.deleteCategory(id);
 
-    return res.status(200).json({ success: true, data: category }); 
+    return sendSuccess(res, category, 200);
   } catch (error) {
-    return res.status(500).json({ success: false, error: error.message }); 
+    return sendError(res, 500, error.message);
   }
 };
 

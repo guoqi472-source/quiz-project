@@ -73,6 +73,7 @@ questionSchema.statics.createQuestion = async function (data) {
     questionText: questionText, 
     answerOptions: answerOptions, 
     correctAnswer: correctAnswer, 
+    isActive: isActive,
   });
 }
 
@@ -116,7 +117,7 @@ questionSchema.statics.getQuestionsByCategory = async function (categoryId) {
  */
 questionSchema.statics.updateQuestion = async function (id, data) {
 
-  const { categoryID, questionText, answerOptions, correctAnswer } = data;
+  const { categoryID, questionText, answerOptions, correctAnswer, isActive } = data;
 
   const questionData = {};
 
@@ -124,6 +125,7 @@ questionSchema.statics.updateQuestion = async function (id, data) {
   if (questionText) { questionData.questionText = questionText; }
   if (answerOptions) { questionData.answerOptions = answerOptions; }
   if (correctAnswer) { questionData.correctAnswer = correctAnswer; }
+  if (typeof isActive === "boolean") { questionData.isActive = isActive; }
 
   const updatedQuestion = await this.findByIdAndUpdate( 
     id, 
@@ -167,46 +169,7 @@ questionSchema.statics.deleteQuestion = async function (id) {
  */
 questionSchema.statics.bulkImportQuestions = async function (bulkQuestions) {
   
-  const Category = mongoose.model("Category");
-
-  if (!Array.isArray(bulkQuestions) || bulkQuestions.length === 0) {
-    throw new Error("Failure: Bulk import requires a non-empty array of questions.");
-  }
-
-  const categoryMap = new Map();
-
-  for (const question of bulkQuestions) {
-   
-    if (!question.categoryName) {
-      throw new Error("Failure: Each question must include a categoryName.");
-    }
-
-    const name = question.categoryName.trim();
-
-    if (!categoryMap.has(name)) {
-      let category = await Category.findByCategoryName(name);
-
-      if (!category) {
-        category = await Category.createCategory({ categoryName: name });
-      }
-
-      categoryMap.set(name, category);
-    }
-  }
-    
-  const normalisedBulkQuestions = bulkQuestions.map((question) => {
-    const category = categoryMap.get(question.categoryName.trim());
-
-    return {
-      category: category._id,
-      questionText: question.questionText,
-      answerOptions: question.answerOptions,
-      correctAnswer: question.correctAnswer,
-      isActive: question.isActive ?? true,
-    };
-  });
-
-  const questionsCreated = await this.insertMany(normalisedBulkQuestions);
+  const questionsCreated = await this.insertMany(bulkQuestions);
   
   return questionsCreated;
 
