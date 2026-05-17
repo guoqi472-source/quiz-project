@@ -17,9 +17,10 @@ function ErrorBar({ validateMessageArray = [], formatMessageArray = [], state, i
 
   const errors = hasFormatErrors ? formatMessageArray : validateMessageArray;
   const title = hasFormatErrors ? 'Format Errors' : 'Validation Errors';
+  const hasErrors = hasFormatErrors || hasValidationErrors;
 
   return (
-    <div className={styles.errorBar}>
+    <div className={`${styles.errorBar} ${hasErrors ? styles.hasErrors : styles.noError}`}>
       <div className={styles.header}>
         <span className={styles.title}>{title} {isDirty ? " - (may be outdated)" : ''}</span>
         <span className={styles.count}>{errors.length}</span>

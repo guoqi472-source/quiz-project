@@ -62,3 +62,13 @@
 		
 	}
 }
+
+@media (max-width: 480px) {
+
+  .container {
+    position: relative;
+    top: auto;
+  }
+   
+}
+

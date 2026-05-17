@@ -55,7 +55,7 @@ function LoginPage() {
           <nav className={styles.nav}>
             <Link className={styles.navLink} to="/">Home</Link>
             <Link className={styles.navLink} to="/register">Register</Link>
-            <Link className={styles.navLink} to="/admin/login">Admin</Link>
+            <Link className={styles.navLink} to="/admin/login">Admin Login</Link>
           </nav>
         </header>
 

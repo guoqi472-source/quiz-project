@@ -23,12 +23,26 @@ function HomePage() {
     { id: "reviews", label: "Reviews" },
   ]
 
+  const authLinks = [
+    {
+      label: "Sign up",
+      to: "/register",
+      className: 'primaryButton',
+    },
+    {
+      label: "Log in",
+      to: "/login",
+      className: 'ghostButton',
+    },
+  ];
+
   return (
     <main className="app-layout">
 
       <Navbar 
         links={navLinks} 
         onScroll={scrollTo} 
+        authLinks={authLinks}
       />
       <div className={styles.container}>
         <HeroSection scrollTo={scrollTo}  />
