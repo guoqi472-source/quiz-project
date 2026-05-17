@@ -288,6 +288,38 @@ On the admin side, the admin can perform CRUD operations on the frontend through
 
 # Data Model Design
 
+## Attempts Schema
+
+Represents a single answered-question attempt by a user. This schema links the user, the answered question, and its category, then stores both the user's answer and the correct answer so the application can later review whether the user answered correctly.
+
+### Fields
+```json
+{
+  "user": "ObjectId (ref: User)",
+  "question": "ObjectId (ref: Question)",
+  "category": "ObjectId (ref: Category)",
+  "userAnswer": "string",
+  "correctAnswer": "string",
+  "isCorrect": "boolean",
+  "score": "number",
+  "timestamps": true
+}
+```
+
+### Validation
+- `user` is required and must reference the user who made the attempt.
+- `question` is required and must reference the question being answered.
+- `category` is required and must reference the category that the question belongs to.
+- `userAnswer` is a required trimmed string containing the answer selected by the user.
+- `correctAnswer` is a required trimmed string containing the correct answer for comparison and review.
+- `isCorrect` is required and records whether `userAnswer` matched `correctAnswer`.
+- `score` defaults to `0` and can be used to store the points awarded for the attempt.
+
+### Query Helpers
+- `getUserAttempts(userId)` fetches all attempts for a user, populates the related question and category, and sorts newest attempts first.
+- `getAttemptsByCategory(userId, categoryId)` fetches a user's attempts for one category.
+- `getAttemptStats(userId, categoryId)` aggregates total attempts, correct attempts, and total score, optionally scoped to a category.
+
 ## Category Schema
 Represents quiz categories used for categorised questions.
 
@@ -485,11 +517,20 @@ Backend has API documentation via Swagger/OpenAPI at `/api-docs` when the backen
 
 ### Attempts
 
->                         ADD HERE
+| Method | Path                                  | Purpose                          | Access             |
+| ------ | ------------------------------------- | -------------------------------- | ------------------ |
+| GET    | `/api/attempts/all`                   | Get all quiz attempts for the current user, grouped by category for the attempts-history page. | Authenticated User |
+| GET    | `/api/attempts/category/:categoryId`  | Get the current user's attempts for a specific category. | Authenticated User |
+| GET    | `/api/attempts/stats`                 | Get aggregate attempt statistics for the current user, optionally filtered by `?categoryId=...`. | Authenticated User |
+| GET    | `/api/attempts/:attemptId`            | Get one attempt's detailed review data. The backend verifies that the attempt belongs to the authenticated user before returning it. | Authenticated User |
 
 ### Leaderboard
 
->                         ADD HERE
+| Method | Path                                           | Purpose                          | Access |
+| ------ | ---------------------------------------------- | -------------------------------- | ------ |
+| GET    | `/api/leaderboard`                             | Get all categories available for leaderboard filtering. | Public |
+| GET    | `/api/leaderboard/rankings/overall`            | Get the public overall leaderboard by summing each user's best score per category. Emails are masked before being returned. | Public |
+| GET    | `/api/leaderboard/rankings/category/:categoryId` | Get the public leaderboard for a specific category, showing each user's best score and total attempts in that category. Emails are masked before being returned. | Public |
 
 ---
 
