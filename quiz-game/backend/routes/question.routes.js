@@ -49,8 +49,11 @@ const {
  *               correctAnswer:
  *                 type: string
  *                 example: Canberra
+ *               isActive:
+ *                 type: boolean
+ *                 example: false
  *     responses:
- *       200:
+ *       201:
  *         description: Question created successfully
  *         content:
  *           application/json:
@@ -65,7 +68,7 @@ const {
  *                   properties:
  *                     _id:
  *                       type: string
- *                     category:
+ *                     categoryID:
  *                       type: string
  *                     questionText:
  *                       type: string
@@ -79,7 +82,7 @@ const {
  *                       type: boolean
  *
  *       400:
- *         description: Missing required question fields
+ *         description: Validation error
  *         content:
  *           application/json:
  *             schema:
@@ -127,6 +130,7 @@ router.post('/', requireAuth, requireAdmin, createQuestion);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: array
  *                   items:
@@ -194,6 +198,7 @@ router.get('/', requireAuth, requireAdmin, getAllQuestions);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: array
  *                   items:
@@ -227,7 +232,6 @@ router.get('/', requireAuth, requireAdmin, getAllQuestions);
  */
 router.get('/category/:id', requireAuth, getQuestionsByCategory);
 
-
 /**
  * @openapi
  * /api/questions/{id}:
@@ -244,6 +248,30 @@ router.get('/category/:id', requireAuth, getQuestionsByCategory);
  *         schema:
  *           type: string
  *         example: 64f1a2b3c4d5e6f789012345
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               categoryID:
+ *                 type: string
+ *                 example: 64f1a2b3c4d5e6f789012345
+ *               questionText:
+ *                 type: string
+ *                 example: What is the capital of Australia?
+ *               answerOptions:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *                 example: ["Sydney", "Melbourne", "Canberra", "Perth"]
+ *               correctAnswer:
+ *                 type: string
+ *                 example: Canberra
+ *               isActive:
+ *                 type: boolean
+ *                 example: false
  *     responses:
  *       200:
  *         description: Question updated successfully
@@ -254,8 +282,37 @@ router.get('/category/:id', requireAuth, getQuestionsByCategory);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: object
+ *                   properties:
+ *                     _id:
+ *                       type: string
+ *                     categoryID:
+ *                       type: string
+ *                     questionText:
+ *                       type: string
+ *                     answerOptions:
+ *                       type: array
+ *                       items:
+ *                         type: string
+ *                     correctAnswer:
+ *                       type: string
+ *                     isActive:
+ *                       type: boolean
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: < questionText > is required
  *       500:
  *         description: Server error
  *         content:
@@ -298,6 +355,7 @@ router.put('/:id', requireAuth, requireAdmin, updateQuestion);
  *               properties:
  *                 success:
  *                   type: boolean
+ *                   example: true
  *                 data:
  *                   type: object
  *       500:
@@ -334,7 +392,7 @@ router.delete('/:id', requireAuth, requireAdmin, deleteQuestion);
  *             items:
  *               type: object
  *               required:
- *                 - categoryID
+ *                 - categoryName
  *                 - questionText
  *                 - answerOptions
  *                 - correctAnswer
@@ -353,8 +411,11 @@ router.delete('/:id', requireAuth, requireAdmin, deleteQuestion);
  *                 correctAnswer:
  *                   type: string
  *                   example: Canberra
+ *                 isActive:
+ *                   type: boolean
+ *                   example: true
  *     responses:
- *       200:
+ *       201:
  *         description: Bulk import successful
  *         content:
  *           application/json:
@@ -383,6 +444,19 @@ router.delete('/:id', requireAuth, requireAdmin, deleteQuestion);
  *                         type: string
  *                       isActive:
  *                         type: boolean
+ *       400:
+ *         description: Validation error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 error:
+ *                   type: string
+ *                   example: Invalid bulk questions.
  *       500:
  *         description: Server error
  *         content:
