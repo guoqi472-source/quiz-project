@@ -1,11 +1,30 @@
 import JsonEditor from "../../JsonEditor/JsonEditor"
 import styles from "./AdminBulkImport.module.css"
-import { useState } from "react";
+import { useState, useRef, useEffect  } from "react";
 import cards from './exampleCards'
 
 function AdminBulkImport() {
 
   const [open, setOpen] = useState(true);
+
+  const editorRef = useRef(null);
+  const hasScrolledRef = useRef(false);
+
+  useEffect(() => {
+    if (!open) return;
+    if (hasScrolledRef.current) return;
+
+    const timer = setTimeout(() => {
+      editorRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      hasScrolledRef.current = true;
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [open]);
 
   return (
     <section className={styles.container}>
@@ -42,7 +61,7 @@ function AdminBulkImport() {
         : null}
       </div>
 
-      <div className={styles.editor}>
+      <div ref={editorRef} className={styles.editor}>
         <JsonEditor />
       </div>
       
